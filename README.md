@@ -105,6 +105,14 @@ flowchart LR
 - **遅い** — 手元の 3B モデルで 1 問 15〜35 秒ほどかかります。画面では埋め込みと生成のモデルを 1 つずつ載せ替えるので、最初の 1 問はさらに待ちます
 - 問いの数は 60 問です。取り分けの 21 問では 1 問で約 5 ポイント動きます
 
+## 参考にした公開作品
+
+作る前に同じ種類の公開の作品を 3 つ読み、考え方を 1 つずつ取り込みました (コードは写していません)。
+
+- [japanese-knowledge-rag](https://github.com/Ryou-Koshimizu/japanese-knowledge-rag): 引用を原文と一字一句照合し、合わなければ出さない → `answer.py` の確かめ
+- [rag-kitei-qa](https://github.com/shota48-lgtm/rag-kitei-qa): 評価セット自体の正しさを確かめ、効かなかった施策も残す → `tests/test_eval_set.py` と「効かなかった直し」
+- [company-policy-rag](https://github.com/geonhoa3/company-policy-rag): 条単位で切り、取り分けの問いを置く → チャンクの切り方と取り分けの 21 問
+
 ## 出典と利用条件
 
 - 出典: 厚生労働省「モデル就業規則」(令和7年12月版) https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/zigyonushi/model/index.html
