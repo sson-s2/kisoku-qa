@@ -44,7 +44,7 @@ CONFIGS: dict[str, Settings] = {
     "r-hybrid": Settings("r-hybrid", "hybrid", 5, "検索の実験: BM25 と埋め込み (指示なし) を RRF で混ぜる"),
     "r-hybrid-inst": Settings("r-hybrid-inst", "hybrid", 5, "検索の実験: BM25 と埋め込み (指示つき) を RRF で混ぜる", query_prefix=QWEN3_EMBED_INSTRUCT),
 }
-DEFAULT_CONFIG = "v0"
+DEFAULT_CONFIG = "v5"  # 開発用の問いで「正しく答えた」が一番高かった設定
 
 
 @lru_cache(maxsize=1)
