@@ -1,0 +1,634 @@
+{
+ "meta": {
+  "date": "2026-12-17T21:16:47+09:00",
+  "config": {
+   "name": "r-hybrid",
+   "retriever": "hybrid",
+   "k": 5,
+   "note": "検索の実験: BM25 と埋め込み (指示なし) を RRF で混ぜる",
+   "repair": false,
+   "query_prefix": "",
+   "prompt": "p1"
+  },
+  "split": "dev",
+  "retrieval_only": true,
+  "questions_file": "questions_dev.jsonl",
+  "questions_sha256": "79c23c6d38a8b97ea5e0f566cc505e70930e59c4db920b6f312a408e6035ac66",
+  "n_questions": 39,
+  "models": {
+   "ollama_version": "0.40.10",
+   "chat_model": "qwen2.5:3b",
+   "chat_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+   "embed_model": "qwen3-embedding:0.6b",
+   "embed_digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d"
+  },
+  "generation": {
+   "temperature": 0,
+   "seed": 42,
+   "num_ctx": 8192
+  },
+  "llm_cache": {
+   "hits": 0,
+   "misses": 0
+  },
+  "git": {
+   "commit": "ad4d13f",
+   "dirty": false
+  },
+  "machine": "Darwin arm64",
+  "seconds": 2.0
+ },
+ "retrieval": {
+  "n": 29,
+  "hit@1": [
+   25,
+   29
+  ],
+  "hit@3": [
+   26,
+   29
+  ],
+  "hit@5": [
+   27,
+   29
+  ],
+  "multi_all@5": [
+   3,
+   5
+  ],
+  "mrr": 0.894
+ },
+ "generation": null,
+ "per_question": [
+  {
+   "id": "q01",
+   "type": "direct",
+   "question": "試用期間中の労働者を解雇する場合、入社後何日を経過した者については第５３条第２項の解雇手続によることになっていますか。",
+   "gold": [
+    "art-006"
+   ],
+   "retrieved": [
+    "art-006-r1",
+    "art-053-r1",
+    "art-053-c3",
+    "art-006-c1",
+    "art-053-c4"
+   ]
+  },
+  {
+   "id": "q02",
+   "type": "direct",
+   "question": "採用された労働者が提出する書類のうち、運転免許証や資格証明書のように持っている人だけが出すものではなく、全員が出す証明書は何ですか。",
+   "gold": [
+    "art-005"
+   ],
+   "retrieved": [
+    "art-005-r1",
+    "art-005-c1",
+    "art-053-c4",
+    "art-052-r1",
+    "art-007-c2"
+   ]
+  },
+  {
+   "id": "q05",
+   "type": "direct",
+   "question": "遅刻、早退、欠勤をするときや勤務時間中に私用で外出するときは、事前に申し出たうえで何を受ける必要がありますか。",
+   "gold": [
+    "art-018"
+   ],
+   "retrieved": [
+    "art-018-r1",
+    "art-018-c1",
+    "art-045-r1",
+    "art-045-c1",
+    "art-068-r1"
+   ]
+  },
+  {
+   "id": "q06",
+   "type": "direct",
+   "question": "始業及び終業の時刻は、労働者がどのような方法で記録することになっていますか。",
+   "gold": [
+    "art-017"
+   ],
+   "retrieved": [
+    "art-017-r1",
+    "art-017-c2",
+    "art-017-c1",
+    "art-017-c4",
+    "art-017-c3"
+   ]
+  },
+  {
+   "id": "q07",
+   "type": "direct",
+   "question": "採用日から６か月間継続勤務し所定労働日の８割以上出勤した労働者には、何日の年次有給休暇が与えられますか。",
+   "gold": [
+    "art-023"
+   ],
+   "retrieved": [
+    "art-023-r1",
+    "art-023-c1",
+    "art-023-c2",
+    "art-023-c3",
+    "art-024-r1"
+   ]
+  },
+  {
+   "id": "q08",
+   "type": "direct",
+   "question": "付与日から１年以内に取得しなかった年次有給休暇は、付与日から何年以内まで繰り越して取得できますか。",
+   "gold": [
+    "art-023"
+   ],
+   "retrieved": [
+    "art-023-r1",
+    "art-023-c3",
+    "art-023-c2",
+    "art-024-r1",
+    "art-042-c5"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "direct",
+   "question": "多胎妊娠の場合、出産予定日の何週間前から請求により産前休業ができますか。",
+   "gold": [
+    "art-025"
+   ],
+   "retrieved": [
+    "art-025-r1",
+    "art-025-c1",
+    "art-026-r1",
+    "art-027-r1",
+    "art-029-r1"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "direct",
+   "question": "不妊治療のための休業は、最長でどれだけの期間まで取得できますか。",
+   "gold": [
+    "art-029"
+   ],
+   "retrieved": [
+    "art-029-r1",
+    "art-029-c1",
+    "art-025-c1",
+    "art-032-c1",
+    "art-028-r1"
+   ]
+  },
+  {
+   "id": "q13",
+   "type": "direct",
+   "question": "賃金の非常時払いについて、帰郷を理由に請求できるのは、やむを得ない事由でどのくらい以上帰郷する場合ですか。",
+   "gold": [
+    "art-048"
+   ],
+   "retrieved": [
+    "art-048-r1",
+    "art-048-c1",
+    "art-018-r1",
+    "art-044-c1",
+    "art-047-c1"
+   ]
+  },
+  {
+   "id": "q14",
+   "type": "direct",
+   "question": "労働者を解雇する場合、会社は少なくとも何日前に予告をしなければなりませんか。",
+   "gold": [
+    "art-053"
+   ],
+   "retrieved": [
+    "art-053-c3",
+    "art-053-c4",
+    "art-006-c1",
+    "art-053-r1",
+    "art-067-c1"
+   ]
+  },
+  {
+   "id": "q16",
+   "type": "direct",
+   "question": "深夜労働に従事する労働者の定期健康診断は、どのくらいの間隔で行われますか。",
+   "gold": [
+    "art-059"
+   ],
+   "retrieved": [
+    "art-059-r1",
+    "art-059-c1",
+    "art-060-r1",
+    "art-021-r1",
+    "art-060-c1"
+   ]
+  },
+  {
+   "id": "q17",
+   "type": "direct",
+   "question": "ストレスチェックはどのくらいの頻度で実施されますか。",
+   "gold": [
+    "art-061"
+   ],
+   "retrieved": [
+    "art-061-r1",
+    "art-061-c1",
+    "art-070-c2",
+    "art-059-c1",
+    "art-020-c3"
+   ]
+  },
+  {
+   "id": "q19",
+   "type": "paraphrase",
+   "question": "入社して最初のお試しの期間に「この仕事に向いていない」と判断された場合、会社はどうすることがありますか。",
+   "gold": [
+    "art-006"
+   ],
+   "retrieved": [
+    "art-006-c1",
+    "art-006-r1",
+    "art-008-c1",
+    "art-070-c6",
+    "art-052-c1"
+   ]
+  },
+  {
+   "id": "q20",
+   "type": "paraphrase",
+   "question": "体調を崩して何日も続けて会社を休むとき、お医者さんに書いてもらう書類を出す必要はありますか。",
+   "gold": [
+    "art-018"
+   ],
+   "retrieved": [
+    "art-005-r1",
+    "art-052-r1",
+    "art-005-c1",
+    "art-018-c1",
+    "art-053-c3"
+   ]
+  },
+  {
+   "id": "q22",
+   "type": "paraphrase",
+   "question": "お給料が出る休みを取った日は、休まず出てきた人に払われる手当の計算で、休んだ日と出た日のどちらとして扱われますか。",
+   "gold": [
+    "art-039"
+   ],
+   "retrieved": [
+    "art-039-r1",
+    "art-020-c2",
+    "art-040-c2",
+    "art-043-r1",
+    "art-020-c1"
+   ]
+  },
+  {
+   "id": "q24",
+   "type": "paraphrase",
+   "question": "会社のパソコンやコピー機を自分の用事のために使うには、何が必要ですか。",
+   "gold": [
+    "art-011"
+   ],
+   "retrieved": [
+    "art-058-r1",
+    "ch-05-note",
+    "art-005-r1",
+    "art-070-c4",
+    "intro-1-1"
+   ]
+  },
+  {
+   "id": "q25",
+   "type": "paraphrase",
+   "question": "仕事で知った取引先の秘密を人に漏らしてはいけないという決まりは、いつまで守る必要がありますか。",
+   "gold": [
+    "art-011"
+   ],
+   "retrieved": [
+    "art-016-r1",
+    "art-070-c6",
+    "art-011-r1",
+    "intro-4-1",
+    "art-006-c1"
+   ]
+  },
+  {
+   "id": "q27",
+   "type": "paraphrase",
+   "question": "結婚したときや家族が亡くなったときに、特別にもらえる休みはありますか。",
+   "gold": [
+    "art-030"
+   ],
+   "retrieved": [
+    "art-030-r1",
+    "art-032-c1",
+    "art-043-r1",
+    "art-048-r1",
+    "art-042-c5"
+   ]
+  },
+  {
+   "id": "q28",
+   "type": "paraphrase",
+   "question": "お給料をもらう日がたまたま会社の休みの日に重なったら、いつ振り込まれますか。",
+   "gold": [
+    "art-046"
+   ],
+   "retrieved": [
+    "art-020-v2-r1",
+    "art-020-c2",
+    "art-020-r1",
+    "art-020-c1",
+    "art-042-r1"
+   ]
+  },
+  {
+   "id": "q29",
+   "type": "paraphrase",
+   "question": "毎月のお給料から天引きされるのは、どんなものですか。",
+   "gold": [
+    "art-047"
+   ],
+   "retrieved": [
+    "art-047-c1",
+    "art-047-r1",
+    "art-046-c1",
+    "art-040-c2",
+    "art-034-c1"
+   ]
+  },
+  {
+   "id": "q30",
+   "type": "paraphrase",
+   "question": "仕事が終わったあとや休みの日にほかの会社でアルバイトをするとき、会社に対して何をする必要がありますか。",
+   "gold": [
+    "art-070"
+   ],
+   "retrieved": [
+    "art-070-c5",
+    "art-070-c6",
+    "art-070-c4",
+    "art-070-c1",
+    "art-020-c2"
+   ]
+  },
+  {
+   "id": "q33",
+   "type": "multi",
+   "question": "月給制の労働者が欠勤や遅刻をしたときの控除額の計算に使う「１か月平均所定労働時間数」は、どのような式で計算しますか。",
+   "gold": [
+    "art-040",
+    "art-045"
+   ],
+   "retrieved": [
+    "art-045-r1",
+    "art-040-r2",
+    "art-045-c1",
+    "art-020-c3",
+    "art-020-c4"
+   ]
+  },
+  {
+   "id": "q34",
+   "type": "multi",
+   "question": "業務外のけがで欠勤が会社の定める期間を超え、なお療養が必要で勤務できない場合、どのような扱いとなり、その間の賃金は原則どうなりますか。",
+   "gold": [
+    "art-009",
+    "art-043"
+   ],
+   "retrieved": [
+    "art-009-r1",
+    "art-018-c1",
+    "art-042-c4",
+    "art-042-r1",
+    "art-009-c1"
+   ]
+  },
+  {
+   "id": "q35",
+   "type": "multi",
+   "question": "酒に酔った状態で仕事をした労働者は、どの種類の懲戒処分の対象になりますか。",
+   "gold": [
+    "art-011",
+    "art-068"
+   ],
+   "retrieved": [
+    "art-068-c1",
+    "art-067-c1",
+    "art-067-r1",
+    "ch-12-note",
+    "art-070-c1"
+   ]
+  },
+  {
+   "id": "q36",
+   "type": "multi",
+   "question": "重要な経歴を偽って雇用されたことが分かった労働者は、どのような懲戒処分となり、退職金はどう扱われますか。",
+   "gold": [
+    "art-054",
+    "art-068"
+   ],
+   "retrieved": [
+    "art-068-r1",
+    "art-068-c1",
+    "art-054-r1",
+    "art-067-c1",
+    "art-052-r1"
+   ]
+  },
+  {
+   "id": "q39",
+   "type": "multi",
+   "question": "試用期間中で入社後２０日が経った労働者を解雇する場合、会社は何日前に予告をする必要がありますか。",
+   "gold": [
+    "art-006",
+    "art-053"
+   ],
+   "retrieved": [
+    "art-006-c1",
+    "art-053-c3",
+    "art-006-r1",
+    "art-053-r1",
+    "art-053-c4"
+   ]
+  },
+  {
+   "id": "q41",
+   "type": "blank",
+   "question": "試用期間は採用した日から何か月間ですか。",
+   "gold": [
+    "art-006"
+   ],
+   "retrieved": [
+    "art-006-r1",
+    "art-006-c1",
+    "ch-02-note",
+    "art-020-c3",
+    "art-005-r1"
+   ]
+  },
+  {
+   "id": "q42",
+   "type": "blank",
+   "question": "通勤手当は月額いくらまで支給されますか。",
+   "gold": [
+    "art-036"
+   ],
+   "retrieved": [
+    "art-036-r1",
+    "art-037-r1",
+    "art-039-r1",
+    "art-035-r1",
+    "art-038-r1"
+   ]
+  },
+  {
+   "id": "q43",
+   "type": "blank",
+   "question": "懲戒処分の出勤停止は、最長で何日間ですか。",
+   "gold": [
+    "art-067"
+   ],
+   "retrieved": [
+    "art-067-r1",
+    "art-068-c1",
+    "art-068-r1",
+    "art-067-c1",
+    "art-029-r1"
+   ]
+  },
+  {
+   "id": "q46",
+   "type": "unanswerable",
+   "question": "副業・兼業を始めるときに会社へ出す届出書の様式名は何ですか。",
+   "gold": [],
+   "retrieved": [
+    "art-070-c2",
+    "art-070-c5",
+    "art-070-c1",
+    "art-070-r1",
+    "art-070-c4"
+   ]
+  },
+  {
+   "id": "q47",
+   "type": "unanswerable",
+   "question": "在宅勤務をする場合、通信費として毎月いくら支給されますか。",
+   "gold": [],
+   "retrieved": [
+    "art-037-r1",
+    "art-039-c1",
+    "art-034-c1",
+    "art-036-r1",
+    "art-020-c2"
+   ]
+  },
+  {
+   "id": "q50",
+   "type": "unanswerable",
+   "question": "退職金の計算で、勤続年数に１年未満の端数がある場合はどう扱いますか。",
+   "gold": [],
+   "retrieved": [
+    "art-055-r1",
+    "art-055-c1",
+    "art-054-c1",
+    "art-056-c1",
+    "art-054-r1"
+   ]
+  },
+  {
+   "id": "q51",
+   "type": "unanswerable",
+   "question": "フレックスタイム制のコアタイムは何時から何時までですか。",
+   "gold": [],
+   "retrieved": [
+    "art-019-v3-r1",
+    "art-017-r1",
+    "art-021-c4",
+    "art-017-c2",
+    "art-019-r1"
+   ]
+  },
+  {
+   "id": "q52",
+   "type": "unanswerable",
+   "question": "懲戒処分を審議する懲戒委員会は、どのようなメンバーで構成されますか。",
+   "gold": [],
+   "retrieved": [
+    "art-068-c1",
+    "art-067-c1",
+    "art-012-r1",
+    "art-013-r1",
+    "art-067-r1"
+   ]
+  },
+  {
+   "id": "q53",
+   "type": "unanswerable",
+   "question": "社宅に入居した場合の入居料は月額いくらですか。",
+   "gold": [],
+   "retrieved": [
+    "art-034-c1",
+    "art-038-r1",
+    "art-047-r1",
+    "art-037-r1",
+    "art-039-c1"
+   ]
+  },
+  {
+   "id": "q54",
+   "type": "unanswerable",
+   "question": "定年後に再雇用された場合、賃金は定年前の何割になりますか。",
+   "gold": [],
+   "retrieved": [
+    "art-051-v3-r1",
+    "art-051-v2-r1",
+    "art-051-v4-r1",
+    "art-051-c1",
+    "art-054-r1"
+   ]
+  },
+  {
+   "id": "q56",
+   "type": "unanswerable",
+   "question": "試用期間中の賃金は、本採用後の賃金と比べてどれくらい低く設定されていますか。",
+   "gold": [],
+   "retrieved": [
+    "art-006-r1",
+    "art-006-c1",
+    "art-046-r1",
+    "art-034-c1",
+    "ch-02-note"
+   ]
+  },
+  {
+   "id": "q59",
+   "type": "unanswerable",
+   "question": "今年の社員旅行の行き先はどこですか。",
+   "gold": [],
+   "retrieved": [
+    "art-023-c1",
+    "art-064-c1",
+    "ch-05-note",
+    "art-051-c1",
+    "art-005-c1"
+   ]
+  },
+  {
+   "id": "q60",
+   "type": "unanswerable",
+   "question": "オフィスのWi-Fiのパスワードを教えてください。",
+   "gold": [],
+   "retrieved": [
+    "intro-5-1",
+    "art-058-c2",
+    "art-017-c1",
+    "art-055-c1",
+    "art-012-r1"
+   ]
+  }
+ ]
+}
