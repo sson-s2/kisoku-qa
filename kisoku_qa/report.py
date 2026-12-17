@@ -31,7 +31,7 @@ def strict_metrics(r: dict[str, Any]) -> dict[str, list[int]]:
     from .retrieve import article_key
 
     qs = {q["id"]: q for q in load_questions(r["meta"]["split"], final=True)}
-    strict = total = multi_ok = multi_n = 0
+    strict = total = multi_ok = multi_n = llm_abstain = unans_n = 0
     for pq in r["per_question"]:
         q, res = qs[pq["id"]], pq["result"]
         cited = {article_key(c["chunk_id"]) for c in res["citations"]}
@@ -42,10 +42,14 @@ def strict_metrics(r: dict[str, Any]) -> dict[str, list[int]]:
             ok = answered and bool(cited & set(q["gold_articles"])) and not partial and all(
                 normalize(m) in normalize(res["answer"]) for m in q["must_include"])
             strict += ok
+        if q["type"] == "unanswerable":
+            unans_n += 1
+            llm_abstain += res["status"] == "not_found"
         if q["type"] == "multi":
             multi_n += 1
             multi_ok += answered and set(q["gold_articles"]) <= cited
-    return {"correct_strict": [strict, total], "multi_all_cited": [multi_ok, multi_n]}
+    return {"correct_strict": [strict, total], "multi_all_cited": [multi_ok, multi_n],
+            "abstain_by_llm": [llm_abstain, unans_n]}
 
 
 def seconds(r: dict[str, Any]) -> str:
@@ -131,8 +135,8 @@ def render(runs: list[tuple[Path, dict[str, Any]]]) -> str:
 def summary(runs: list[tuple[Path, dict[str, Any]]]) -> str:
     """README に載せる短い表 (生成まで測った回だけ)。"""
     lines = [
-        "| 設定 | 問いの組 | 直した事 | 正解の条を 3 位以内に拾えた | 引用がそのまま原文に在った | 付け直し後に在った (全体 / 一部の文) | 根拠つきで答えた | 正しく答えた | 正しく答えた (厳しめ) | 空欄を空欄と答えた | 書いていない事に答えなかった | 答えのある問いに答えなかった (低いほど良い) |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| 設定 | 問いの組 | 直した事 | 正解の条を 3 位以内に拾えた | 引用がそのまま原文に在った | 付け直し後に在った (全体 / 一部の文) | 根拠つきで答えた | 正しく答えた | 正しく答えた (厳しめ) | 空欄を空欄と答えた | 書いていない事に答えなかった | うち LLM が「書いていない」と判断 | 答えのある問いに答えなかった (低いほど良い) |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for _, r in latest(runs):
         g = r.get("generation")
@@ -144,7 +148,7 @@ def summary(runs: list[tuple[Path, dict[str, Any]]]) -> str:
             f"| {m['config']['name']} | {split} | {m['config']['note']} | {_f(r['retrieval']['hit@3'])} | "
             f"{_f(g['quote_valid_strict'])} | {_f(g['quote_valid'])} / {_f(g.get('quote_partial'))} | {_f(g['grounded'])} | "
             f"{_f(g['correct'])} | {_f(strict_metrics(r)['correct_strict'])} | {_f(g['blank_ok'])} | {_f(g['abstain_ok'])} | "
-            f"{_f(g['false_refusal'])} |"
+            f"{_f(strict_metrics(r)['abstain_by_llm'])} | {_f(g['false_refusal'])} |"
         )
     return "\n".join(lines)
 
