@@ -1,38 +1,51 @@
-"""静的な見本 (web/demo.html) に載せる答えを、実際に走らせて記録する。サーバーも鍵も無しで開ける形にする。"""
+"""静的な見本 (web/demo.html) に載せる答えを、採点の記録から取り出して作る。LLM は走らせない。
+
+出力の文は記録のまま (1 字も直さない)。画面のデータの形は server.to_view と同じ。
+サーバーも鍵も無しで開ける形にする。
+"""
 
 from __future__ import annotations
 
-import datetime as dt
 import json
 
-from .answer import answer
 from .ingest import ROOT
-from .pipeline import DEFAULT_CONFIG, chunks, make
-from .server import to_view
+from .pipeline import chunks
+from .server import view_from_dict
 
 OUT = ROOT / "web" / "demo-data.js"
+RECORD = ROOT / "eval" / "runs" / "20261217-204638-v5-dev-full.json"
 
-QUESTIONS = [
-    "試用期間中に解雇されることはありますか",
-    "年次有給休暇は入社後いつ、何日もらえますか",
-    "副業をするとき会社に何をする必要がありますか",
-    "結婚したときに特別な休みはもらえますか",
-    "試用期間は何か月ですか",
-    "社員食堂のメニューは誰が決めますか",
-    "在宅勤務の手当はいくらですか",
+# (問いの id, 札)。札: ok = 答えられた例 / stop = 答えなかった例 / fail = 失敗の例。先頭の 1 問が最初に開く
+PICKS = [
+    ("q28", "ok"), ("q08", "ok"), ("q16", "ok"), ("q29", "ok"),
+    ("q42", "stop"), ("q47", "stop"),
+    ("q54", "fail"),
 ]
 
 
-def main(config: str = DEFAULT_CONFIG) -> None:
-    settings, retriever, llm = make(config)
+def build(record: dict, all_chunks) -> dict:
+    by_id = {q["id"]: q for q in record["per_question"]}
     items = []
-    for q in QUESTIONS:
-        res = answer(q, retriever, llm, k=settings.k, repair=settings.repair, prompt=settings.prompt)
-        items.append(to_view(res, chunks()))
-        print(f"{res.status:10} {q}", flush=True)
-    meta = {"date": dt.date.today().isoformat(), "config": settings.name, "chat_model": llm.chat_model,
-            "note": "kisoku-qa record-demo で記録した実際の出力"}
+    for qid, group in PICKS:
+        item = view_from_dict(dict(by_id[qid]["result"]), all_chunks)
+        item["id"] = qid
+        item["group"] = group
+        items.append(item)
+    meta = {
+        "date": record["meta"]["date"][:10],  # 採点を走らせた日
+        "config": record["meta"]["config"]["name"],
+        "chat_model": record["meta"]["models"]["chat_model"],
+        "record": RECORD.name,
+        "note": "採点の記録から選んだ出力。文は直していない",
+    }
+    return {"meta": meta, "items": items}
+
+
+def main() -> None:
+    record = json.loads(RECORD.read_text(encoding="utf-8"))
+    data = build(record, chunks())
     # file:// で開いても読めるよう、JSON ではなく <script> で読む js にする (fetch は file:// で失敗する)
-    OUT.write_text("window.KISOKU_DEMO = " + json.dumps({"meta": meta, "items": items}, ensure_ascii=False, indent=1) + ";\n",
-                   encoding="utf-8")
+    OUT.write_text("window.KISOKU_DEMO = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+    for it in data["items"]:
+        print(f"{it['group']:5} {it['status']:10} {it['id']} {it['question']}")
     print(f"-> {OUT.relative_to(ROOT)}")

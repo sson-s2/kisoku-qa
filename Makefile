@@ -22,5 +22,5 @@ eval:           ## 開発用の問いで既定の設定 (v5) を測る (ollama s
 report:         ## eval/runs/ から eval/RESULTS.md と README の表を作る
 	uv run kisoku-qa report
 
-demo:           ## 画面の見本 web/demo-data.js を実際に走らせて作り直す (ollama serve が要る)
+demo:           ## 採点の記録から選んだ 7 問で画面の見本 web/demo-data.js を作り直す (LLM は走らせない)
 	uv run kisoku-qa record-demo

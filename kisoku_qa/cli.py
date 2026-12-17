@@ -21,8 +21,7 @@ def main(argv: list[str] | None = None) -> None:
     ev.add_argument("--retrieval-only", action="store_true", help="検索だけ測る (LLM を呼ばない)")
     ev.add_argument("--final", action="store_true", help="取り分けた問いを測る時に付ける (最後に 1 回だけ)")
     ev.add_argument("--limit", type=int, default=None)
-    demo = sub.add_parser("record-demo", help="静的な見本 web/demo-data.js を実際に走らせて作る")
-    demo.add_argument("--config", default=None)
+    demo = sub.add_parser("record-demo", help="採点の記録から選んだ問いで、静的な見本 web/demo-data.js を作る (LLM は走らせない)")
     sub.add_parser("report", help="eval/runs/ から eval/RESULTS.md を作る")
     serve = sub.add_parser("serve", help="画面を立てる (http://127.0.0.1:8000)")
     serve.add_argument("--port", type=int, default=8000)
@@ -38,9 +37,8 @@ def main(argv: list[str] | None = None) -> None:
         run(args.config, args.split, args.retrieval_only, args.final, args.limit)
     elif args.cmd == "record-demo":
         from .demo import main as demo_main
-        from .pipeline import DEFAULT_CONFIG
 
-        demo_main(args.config or DEFAULT_CONFIG)
+        demo_main()
     elif args.cmd == "report":
         from .report import main as report_main
 

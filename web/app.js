@@ -35,6 +35,12 @@ function highlighted(text, span) {
   return pre;
 }
 
+const GROUPS = [
+  { key: "ok", title: "答えられた例" },
+  { key: "stop", title: "答えなかった例" },
+  { key: "fail", title: "失敗の例" },
+];
+
 function render(data, note) {
   const root = $("result");
   root.replaceChildren();
@@ -44,6 +50,9 @@ function render(data, note) {
   head.append(el("span", `badge ${s.cls}`, s.text));
   if (note) head.append(el("span", "recorded", note));
   card.append(head);
+  if (data.group === "fail") {
+    card.append(el("p", "failure", "失敗の例: 書いていない事に答えました。引用は原文どおりですが、答えの根拠になっていません"));
+  }
   card.append(el("p", "question", `Q. ${data.question}`));
   card.append(el("p", "answer", data.answer));
   if ((data.dropped || []).some((d) => d.reason === "partly_verified")) {
@@ -99,6 +108,26 @@ function examples(list, onPick) {
   });
 }
 
+function groupedExamples(items, onPick) {
+  const box = $("examples");
+  box.replaceChildren();
+  GROUPS.forEach((g) => {
+    const list = items.filter((d) => d.group === g.key);
+    if (!list.length) return;
+    const sec = el("div", `group group-${g.key}`);
+    sec.append(el("h3", "group-title", g.title));
+    const row = el("div", "group-chips");
+    list.forEach((d) => {
+      const b = el("button", "chip", d.question);
+      b.type = "button";
+      b.addEventListener("click", () => onPick(d));
+      row.append(b);
+    });
+    sec.append(row);
+    box.append(sec);
+  });
+}
+
 async function askLive(q) {
   const go = $("go");
   go.disabled = true;
@@ -126,12 +155,12 @@ function startDemo() {
   const banner = $("banner");
   banner.hidden = false;
   banner.textContent =
-    `これは記録した答えの見本です。${demo.meta.date} に ${demo.meta.chat_model} (手元の LLM) で実際に走らせた出力をそのまま載せています。` +
-    "下の質問を選ぶと、その時の答えが出ます。新しい質問はサーバーを立てた時だけ聞けます。";
+    `採点の記録 (${demo.meta.date}・${demo.meta.chat_model}) から選んだ ${demo.items.length} 問です。` +
+    "出力の文は直していません。全部の問いの結果は eval/ にあります。";
   $("ask").hidden = true;
-  const byQ = new Map(demo.items.map((d) => [d.question, d]));
-  examples([...byQ.keys()], (q) => render(byQ.get(q), "記録した答え"));
-  render(demo.items[0], "記録した答え");
+  const show = (d) => render(d, "記録した答え");
+  groupedExamples(demo.items, show);
+  show(demo.items[0]);
 }
 
 if (window.KISOKU_MODE === "demo") {

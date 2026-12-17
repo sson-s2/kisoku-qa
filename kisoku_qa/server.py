@@ -31,9 +31,14 @@ def _pipeline():  # 初回の質問の時に作る (テストでは差し替え�
 
 def to_view(result: Answer, all_chunks: list[Chunk]) -> dict[str, Any]:
     """画面に返す形。引用した条の全文と、引用の位置を付ける。"""
+    return view_from_dict(result.to_dict(), all_chunks)
+
+
+def view_from_dict(data: dict[str, Any], all_chunks: list[Chunk]) -> dict[str, Any]:
+    """Answer.to_dict() と同じ形の dict (採点の記録の result も同じ形) から画面の形を作る。"""
     by_id = {c.id: c for c in all_chunks}
-    data = result.to_dict()
     data.pop("raw", None)
+    data.pop("seconds", None)  # 採点の記録にだけ在る
     sources: dict[str, Any] = {}
     for c in data["citations"]:
         chunk = by_id[c["chunk_id"]]
