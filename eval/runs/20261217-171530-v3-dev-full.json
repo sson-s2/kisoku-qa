@@ -1,0 +1,2051 @@
+{
+ "meta": {
+  "date": "2026-12-17T17:15:29+09:00",
+  "config": {
+   "name": "v3",
+   "retriever": "dense",
+   "k": 5,
+   "note": "直し 3: v2 + 引用を文に分けて確かめ、原文に在る文だけ出す",
+   "repair": "sentence",
+   "query_prefix": "Instruct: Given a question about work rules, retrieve passages that answer the question\nQuery: "
+  },
+  "split": "dev",
+  "retrieval_only": false,
+  "questions_file": "questions_dev.jsonl",
+  "questions_sha256": "79c23c6d38a8b97ea5e0f566cc505e70930e59c4db920b6f312a408e6035ac66",
+  "n_questions": 39,
+  "models": {
+   "chat_model": "qwen2.5:3b",
+   "chat_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+   "embed_model": "qwen3-embedding:0.6b",
+   "embed_digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d"
+  },
+  "generation": {
+   "temperature": 0,
+   "seed": 42,
+   "num_ctx": 8192
+  },
+  "llm_cache": {
+   "hits": 39,
+   "misses": 0
+  },
+  "git": {
+   "commit": "e04ab30",
+   "dirty": true
+  },
+  "machine": "Darwin arm64",
+  "seconds": 3.3
+ },
+ "retrieval": {
+  "n": 29,
+  "hit@1": [
+   26,
+   29
+  ],
+  "hit@3": [
+   29,
+   29
+  ],
+  "hit@5": [
+   29,
+   29
+  ],
+  "multi_all@5": [
+   2,
+   5
+  ],
+  "mrr": 0.943
+ },
+ "generation": {
+  "quote_valid_strict": [
+   15,
+   30
+  ],
+  "quote_valid": [
+   22,
+   30
+  ],
+  "quote_partial": [
+   6,
+   30
+  ],
+  "cited_article_correct": [
+   29,
+   31
+  ],
+  "grounded": [
+   23,
+   26
+  ],
+  "correct": [
+   14,
+   26
+  ],
+  "blank_ok": [
+   3,
+   3
+  ],
+  "abstain_ok": [
+   9,
+   10
+  ],
+  "false_refusal": [
+   2,
+   29
+  ]
+ },
+ "per_question": [
+  {
+   "id": "q01",
+   "type": "direct",
+   "question": "試用期間中の労働者を解雇する場合、入社後何日を経過した者については第５３条第２項の解雇手続によることになっていますか。",
+   "gold": [
+    "art-006"
+   ],
+   "retrieved": [
+    "art-006-r1",
+    "art-053-r1",
+    "art-006-c1",
+    "art-053-c3",
+    "art-053-c4"
+   ],
+   "result": {
+    "question": "試用期間中の労働者を解雇する場合、入社後何日を経過した者については第５３条第２項の解雇手続によることになっていますか。",
+    "status": "answered",
+    "answer": "入社後14日を経過した者",
+    "citations": [
+     {
+      "chunk_id": "art-006-r1",
+      "label": "第6条（試用期間）",
+      "quote": "ただし、入社後１４日を経過した者については、第５３条第２項に定める手続によって行う。",
+      "verified": true,
+      "reason": "",
+      "repaired": "source_fixed"
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-006-r1",
+     "art-053-r1",
+     "art-006-c1",
+     "art-053-c3",
+     "art-053-c4"
+    ],
+    "outcomes": [
+     "repaired"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "入社後14日を経過した者",
+     "citations": [
+      {
+       "source": 3,
+       "quote": "ただし、入社後14日を経過した者については、第５３条第２項に定める手続によって行う。"
+      }
+     ]
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q02",
+   "type": "direct",
+   "question": "採用された労働者が提出する書類のうち、運転免許証や資格証明書のように持っている人だけが出すものではなく、全員が出す証明書は何ですか。",
+   "gold": [
+    "art-005"
+   ],
+   "retrieved": [
+    "art-005-r1",
+    "art-005-c1",
+    "art-061-c1",
+    "art-053-c4",
+    "art-052-c1"
+   ],
+   "result": {
+    "question": "採用された労働者が提出する書類のうち、運転免許証や資格証明書のように持っている人だけが出すものではなく、全員が出す証明書は何ですか。",
+    "status": "answered",
+    "answer": "住民票記載事項証明書",
+    "citations": [
+     {
+      "chunk_id": "art-005-r1",
+      "label": "第5条（採用時の提出書類）",
+      "quote": "①　住民票記載事項証明書",
+      "verified": true,
+      "reason": "",
+      "repaired": "sentence"
+     }
+    ],
+    "dropped": [
+     {
+      "chunk_id": "",
+      "label": "",
+      "quote": "労働者として採用された者は、採用された日から 各社が定める (規程例では空欄) か月以内に次の書類を提出しなければならない。① 住民票記載事項証明書",
+      "verified": false,
+      "reason": "partly_verified",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-005-r1",
+     "art-005-c1",
+     "art-061-c1",
+     "art-053-c4",
+     "art-052-c1"
+    ],
+    "outcomes": [
+     "partial"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "住民票記載事項証明書",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "労働者として採用された者は、採用された日から 各社が定める (規程例では空欄) か月以内に次の書類を提出しなければならない。① 住民票記載事項証明書"
+      }
+     ]
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q05",
+   "type": "direct",
+   "question": "遅刻、早退、欠勤をするときや勤務時間中に私用で外出するときは、事前に申し出たうえで何を受ける必要がありますか。",
+   "gold": [
+    "art-018"
+   ],
+   "retrieved": [
+    "art-018-r1",
+    "art-018-c1",
+    "art-045-r1",
+    "art-045-c1",
+    "art-017-c3"
+   ],
+   "result": {
+    "question": "遅刻、早退、欠勤をするときや勤務時間中に私用で外出するときは、事前に申し出たうえで何を受ける必要がありますか。",
+    "status": "answered",
+    "answer": "承認を受ける必要があります",
+    "citations": [
+     {
+      "chunk_id": "art-018-r1",
+      "label": "第18条（遅刻、早退、欠勤等）",
+      "quote": "労働者は遅刻、早退若しくは欠勤をし、又は勤務時間中に私用で事業場から外出する際は、事前に　　　　に対し申し出るとともに、承認を受けなければならない。ただし、やむを得ない理由で事前に申し出ることができなかった場合は、事後に速やかに届出をし、承認を得なければならない。",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-018-r1",
+     "art-018-c1",
+     "art-045-r1",
+     "art-045-c1",
+     "art-017-c3"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "承認を受ける必要があります",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "労働者は遅刻、早退若しくは欠勤をし、又は勤務時間中に私用で事業場から外出する際は、事前に　　に対し申し出るとともに、承認を受けなければならない。ただし、やむを得ない理由で事前に申し出ることができなかった場合は、事後に速やかに届出をし、承認を得なければならない。"
+      }
+     ]
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q06",
+   "type": "direct",
+   "question": "始業及び終業の時刻は、労働者がどのような方法で記録することになっていますか。",
+   "gold": [
+    "art-017"
+   ],
+   "retrieved": [
+    "art-017-r1",
+    "art-017-c2",
+    "art-017-c1",
+    "art-017-c3",
+    "art-017-c4"
+   ],
+   "result": {
+    "question": "始業及び終業の時刻は、労働者がどのような方法で記録することになっていますか。",
+    "status": "answered",
+    "answer": "労働者は、始業及び終業時にタイムカードを自ら打刻し、始業及び終業の時刻を記録しなければなりません。",
+    "citations": [
+     {
+      "chunk_id": "art-017-r1",
+      "label": "第17条（始業及び終業時刻の記録）",
+      "quote": "労働者は、始業及び終業時にタイムカードを自ら打刻し、始業及び終業の時刻を記録しなければならない。",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-017-r1",
+     "art-017-c2",
+     "art-017-c1",
+     "art-017-c3",
+     "art-017-c4"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "労働者は、始業及び終業時にタイムカードを自ら打刻し、始業及び終業の時刻を記録しなければなりません。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "労働者は、始業及び終業時にタイムカードを自ら打刻し、始業及び終業の時刻を記録しなければならない。"
+      }
+     ]
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q07",
+   "type": "direct",
+   "question": "採用日から６か月間継続勤務し所定労働日の８割以上出勤した労働者には、何日の年次有給休暇が与えられますか。",
+   "gold": [
+    "art-023"
+   ],
+   "retrieved": [
+    "art-023-c1",
+    "art-023-r1",
+    "art-023-c2",
+    "art-023-c3",
+    "art-024-r1"
+   ],
+   "result": {
+    "question": "採用日から６か月間継続勤務し所定労働日の８割以上出勤した労働者には、何日の年次有給休暇が与えられますか。",
+    "status": "answered",
+    "answer": "10日",
+    "citations": [
+     {
+      "chunk_id": "art-023-c1",
+      "label": "第23条（年次有給休暇）の解説",
+      "quote": "１　雇入れの日から６か月間継続勤務し、全労働日の８割以上出勤した労働者に対しては最低１０日の年次有給休暇を与えなければなりません（労基法第３９条第１項）。",
+      "verified": true,
+      "reason": "",
+      "repaired": "label_stripped+source_fixed"
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-023-c1",
+     "art-023-r1",
+     "art-023-c2",
+     "art-023-c3",
+     "art-024-r1"
+    ],
+    "outcomes": [
+     "repaired"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "10日",
+     "citations": [
+      {
+       "source": 2,
+       "quote": "第23条（年次有給休暇）の解説\n１　雇入れの日から６か月間継続勤務し、全労働日の８割以上出勤した労働者に対しては最低１０日の年次有給休暇を与えなければなりません（労基法第３９条第１項）。"
+      }
+     ]
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q08",
+   "type": "direct",
+   "question": "付与日から１年以内に取得しなかった年次有給休暇は、付与日から何年以内まで繰り越して取得できますか。",
+   "gold": [
+    "art-023"
+   ],
+   "retrieved": [
+    "art-023-r1",
+    "art-023-c3",
+    "art-023-c1",
+    "art-024-r1",
+    "art-023-c2"
+   ],
+   "result": {
+    "question": "付与日から１年以内に取得しなかった年次有給休暇は、付与日から何年以内まで繰り越して取得できますか。",
+    "status": "answered",
+    "answer": "付与日から2年以内まで繰り越して取得できます。",
+    "citations": [
+     {
+      "chunk_id": "art-023-r1",
+      "label": "第23条（年次有給休暇）",
+      "quote": "付与日から１年以内に取得しなかった年次有給休暇は、付与日から２年以内に限り繰り越して取得することができる。",
+      "verified": true,
+      "reason": "",
+      "repaired": "source_fixed"
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-023-r1",
+     "art-023-c3",
+     "art-023-c1",
+     "art-024-r1",
+     "art-023-c2"
+    ],
+    "outcomes": [
+     "repaired"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "付与日から2年以内まで繰り越して取得できます。",
+     "citations": [
+      {
+       "source": 9,
+       "quote": "付与日から１年以内に取得しなかった年次有給休暇は、付与日から2年以内に限り繰り越して取得することができる。"
+      }
+     ]
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q10",
+   "type": "direct",
+   "question": "多胎妊娠の場合、出産予定日の何週間前から請求により産前休業ができますか。",
+   "gold": [
+    "art-025"
+   ],
+   "retrieved": [
+    "art-025-r1",
+    "art-025-c1",
+    "art-029-r1",
+    "art-026-r1",
+    "art-027-r1"
+   ],
+   "result": {
+    "question": "多胎妊娠の場合、出産予定日の何週間前から請求により産前休業ができますか。",
+    "status": "answered",
+    "answer": "多胎妊娠の場合は6週間から請求により産前休業ができます。",
+    "citations": [
+     {
+      "chunk_id": "art-025-c1",
+      "label": "第25条（産前産後の休業）の解説",
+      "quote": "１　６週間（多胎妊娠の場合は１４週間）以内に出産予定の女性労働者が休業を請求した場合には、その者を就業させてはいけません（労基法第６５条第１項）。",
+      "verified": true,
+      "reason": "",
+      "repaired": "label_stripped+sentence+source_fixed"
+     }
+    ],
+    "dropped": [
+     {
+      "chunk_id": "",
+      "label": "",
+      "quote": "第25条（産前産後の休業）の解説\n１　６週間（多胎妊娠の場合は１４週間）以内に出産予定の女性労働者が休業を請求した場合には、その者を就業させてはいけません（労基法第６５条第１項）。\n",
+      "verified": false,
+      "reason": "partly_verified",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-025-r1",
+     "art-025-c1",
+     "art-029-r1",
+     "art-026-r1",
+     "art-027-r1"
+    ],
+    "outcomes": [
+     "partial"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "多胎妊娠の場合は6週間から請求により産前休業ができます。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "第25条（産前産後の休業）の解説\n１　６週間（多胎妊娠の場合は１４週間）以内に出産予定の女性労働者が休業を請求した場合には、その者を就業させてはいけません（労基法第６５条第１項）。\n"
+      }
+     ]
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q12",
+   "type": "direct",
+   "question": "不妊治療のための休業は、最長でどれだけの期間まで取得できますか。",
+   "gold": [
+    "art-029"
+   ],
+   "retrieved": [
+    "art-029-r1",
+    "art-029-c1",
+    "art-025-r1",
+    "art-025-c1",
+    "art-009-r1"
+   ],
+   "result": {
+    "question": "不妊治療のための休業は、最長でどれだけの期間まで取得できますか。",
+    "status": "answered",
+    "answer": "最長1年間",
+    "citations": [
+     {
+      "chunk_id": "art-029-r1",
+      "label": "第29条（不妊治療休暇）",
+      "quote": "２　労働者が不妊治療のための休業を請求したときは、休業開始日の属する事業年度（毎年４月１日から翌年３月３１日まで）を含む引き続く５事業年度の期間において、最長１年間を限度に休業することができる。",
+      "verified": true,
+      "reason": "",
+      "repaired": "source_fixed"
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-029-r1",
+     "art-029-c1",
+     "art-025-r1",
+     "art-025-c1",
+     "art-009-r1"
+    ],
+    "outcomes": [
+     "repaired"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "最長1年間",
+     "citations": [
+      {
+       "source": 2,
+       "quote": "２　労働者が不妊治療のための休業を請求したときは、休業開始日の属する事業年度（毎年４月１日から翌年３月３１日まで）を含む引き続く５事業年度の期間において、最長１年間を限度に休業することができる。"
+      }
+     ]
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q13",
+   "type": "direct",
+   "question": "賃金の非常時払いについて、帰郷を理由に請求できるのは、やむを得ない事由でどのくらい以上帰郷する場合ですか。",
+   "gold": [
+    "art-048"
+   ],
+   "retrieved": [
+    "art-048-r1",
+    "art-048-c1",
+    "art-043-r1",
+    "art-043-c1",
+    "art-044-c1"
+   ],
+   "result": {
+    "question": "賃金の非常時払いについて、帰郷を理由に請求できるのは、やむを得ない事由でどのくらい以上帰郷する場合ですか。",
+    "status": "answered",
+    "answer": "やむを得ない事由によって1週間以上帰郷する場合",
+    "citations": [
+     {
+      "chunk_id": "art-048-r1",
+      "label": "第48条（賃金の非常時払い）",
+      "quote": "やむを得ない事由によって１週間以上帰郷する場合",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-048-r1",
+     "art-048-c1",
+     "art-043-r1",
+     "art-043-c1",
+     "art-044-c1"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "やむを得ない事由によって1週間以上帰郷する場合",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "やむを得ない事由によって1週間以上帰郷する場合"
+      }
+     ]
+    },
+    "seconds": 0.03
+   }
+  },
+  {
+   "id": "q14",
+   "type": "direct",
+   "question": "労働者を解雇する場合、会社は少なくとも何日前に予告をしなければなりませんか。",
+   "gold": [
+    "art-053"
+   ],
+   "retrieved": [
+    "art-053-c3",
+    "art-006-c1",
+    "art-053-c4",
+    "art-053-r1",
+    "art-067-c1"
+   ],
+   "result": {
+    "question": "労働者を解雇する場合、会社は少なくとも何日前に予告をしなければなりませんか。",
+    "status": "answered",
+    "answer": "労働者を解雇する場合、会社は少なくとも30日前に予告をしなければなりません。",
+    "citations": [
+     {
+      "chunk_id": "art-053-r1",
+      "label": "第53条（解雇）",
+      "quote": "第５３条　労働者が次のいずれかに該当するときは、解雇することがある。",
+      "verified": true,
+      "reason": "",
+      "repaired": "sentence"
+     },
+     {
+      "chunk_id": "art-053-r1",
+      "label": "第53条（解雇）",
+      "quote": "予告しないときは、平均賃金の３０日分以上の手当を解雇予告手当として支払う。",
+      "verified": true,
+      "reason": "",
+      "repaired": "sentence"
+     },
+     {
+      "chunk_id": "art-053-r1",
+      "label": "第53条（解雇）",
+      "quote": "ただし、予告の日数については、解雇予告手当を支払った日数だけ短縮することができる。",
+      "verified": true,
+      "reason": "",
+      "repaired": "sentence"
+     }
+    ],
+    "dropped": [
+     {
+      "chunk_id": "",
+      "label": "",
+      "quote": "第５３条　労働者が次のいずれかに該当するときは、解雇することがある。\n②　少なくとも30日前に予告をする。予告しないときは、平均賃金の30日分以上の手当を解雇予告手当として支払う。ただし、予告の日数については、解雇予告手当を支払った日数だけ短縮することができる。",
+      "verified": false,
+      "reason": "partly_verified",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-053-c3",
+     "art-006-c1",
+     "art-053-c4",
+     "art-053-r1",
+     "art-067-c1"
+    ],
+    "outcomes": [
+     "partial"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "労働者を解雇する場合、会社は少なくとも30日前に予告をしなければなりません。",
+     "citations": [
+      {
+       "source": 4,
+       "quote": "第５３条　労働者が次のいずれかに該当するときは、解雇することがある。\n②　少なくとも30日前に予告をする。予告しないときは、平均賃金の30日分以上の手当を解雇予告手当として支払う。ただし、予告の日数については、解雇予告手当を支払った日数だけ短縮することができる。"
+      }
+     ]
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q16",
+   "type": "direct",
+   "question": "深夜労働に従事する労働者の定期健康診断は、どのくらいの間隔で行われますか。",
+   "gold": [
+    "art-059"
+   ],
+   "retrieved": [
+    "art-059-r1",
+    "art-059-c1",
+    "art-026-r1",
+    "art-061-r1",
+    "art-060-r1"
+   ],
+   "result": {
+    "question": "深夜労働に従事する労働者の定期健康診断は、どのくらいの間隔で行われますか。",
+    "status": "answered",
+    "answer": "深夜労働に従事する労働者の定期健康診断は、6か月ごとに1回行われます。",
+    "citations": [
+     {
+      "chunk_id": "art-059-c1",
+      "label": "第59条（健康診断）の解説",
+      "quote": "１　事業者は、一般健康診断を１年に１回（深夜労働その他労働安全衛生規則（昭和４７年労働省令第３２号）第１３条第１項第３号で定める業務に従事する者は６か月ごとに１回）定期的に実施しなければなりません（安衛法第６６条第１項）。",
+      "verified": true,
+      "reason": "",
+      "repaired": "label_stripped+sentence+source_fixed"
+     }
+    ],
+    "dropped": [
+     {
+      "chunk_id": "",
+      "label": "",
+      "quote": "第59条（健康診断）の解説\n１　事業者は、一般健康診断を１年に１回（深夜労働その他労働安全衛生規則（昭和４７年労働省令第３２号）第１３条第１項第３号で定める業務に従事する者は６か月ごとに１回）定期的に実施しなければなりません（安衛法第６６条第１項）。",
+      "verified": false,
+      "reason": "partly_verified",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-059-r1",
+     "art-059-c1",
+     "art-026-r1",
+     "art-061-r1",
+     "art-060-r1"
+    ],
+    "outcomes": [
+     "partial"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "深夜労働に従事する労働者の定期健康診断は、6か月ごとに1回行われます。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "第59条（健康診断）の解説\n１　事業者は、一般健康診断を１年に１回（深夜労働その他労働安全衛生規則（昭和４７年労働省令第３２号）第１３条第１項第３号で定める業務に従事する者は６か月ごとに１回）定期的に実施しなければなりません（安衛法第６６条第１項）。"
+      }
+     ]
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q17",
+   "type": "direct",
+   "question": "ストレスチェックはどのくらいの頻度で実施されますか。",
+   "gold": [
+    "art-061"
+   ],
+   "retrieved": [
+    "art-061-c1",
+    "art-061-r1",
+    "art-059-c1",
+    "art-059-r1",
+    "art-026-r1"
+   ],
+   "result": {
+    "question": "ストレスチェックはどのくらいの頻度で実施されますか。",
+    "status": "answered",
+    "answer": "ストレスチェックは、事業者は1年に1回定期的に実施しなければなりません。",
+    "citations": [
+     {
+      "chunk_id": "art-061-c1",
+      "label": "第61条（ストレスチェック）の解説",
+      "quote": "事業者は、心理的な負担の程度を把握するための検査（ストレスチェック）を１年に１回定期的に実施しなければなりません（安衛法第６６条の１０第１項）",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-061-c1",
+     "art-061-r1",
+     "art-059-c1",
+     "art-059-r1",
+     "art-026-r1"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "ストレスチェックは、事業者は1年に1回定期的に実施しなければなりません。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "事業者は、心理的な負担の程度を把握するための検査（ストレスチェック）を1年に1回定期的に実施しなければなりません（安衛法第６６条の１０第１項）"
+      }
+     ]
+    },
+    "seconds": 0.03
+   }
+  },
+  {
+   "id": "q19",
+   "type": "paraphrase",
+   "question": "入社して最初のお試しの期間に「この仕事に向いていない」と判断された場合、会社はどうすることがありますか。",
+   "gold": [
+    "art-006"
+   ],
+   "retrieved": [
+    "art-006-r1",
+    "art-006-c1",
+    "art-004-r1",
+    "art-067-r1",
+    "ch-02-note"
+   ],
+   "result": {
+    "question": "入社して最初のお試しの期間に「この仕事に向いていない」と判断された場合、会社はどうすることがありますか。",
+    "status": "answered",
+    "answer": "会社は、試用期間中に労働者として不適格と認めた者に対して、解雇することがあります。ただし、入社後14日を経過した者については、第53条第2項に定める手続によって行う。",
+    "citations": [
+     {
+      "chunk_id": "art-006-r1",
+      "label": "第6条（試用期間）",
+      "quote": "３　試用期間中に労働者として不適格と認めた者は、解雇することがある。ただし、入社後１４日を経過した者については、第５３条第２項に定める手続によって行う。",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-006-r1",
+     "art-006-c1",
+     "art-004-r1",
+     "art-067-r1",
+     "ch-02-note"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "会社は、試用期間中に労働者として不適格と認めた者に対して、解雇することがあります。ただし、入社後14日を経過した者については、第53条第2項に定める手続によって行う。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "３　試用期間中に労働者として不適格と認めた者は、解雇することがある。ただし、入社後14日を経過した者については、第53条第2項に定める手続によって行う。"
+      }
+     ]
+    },
+    "seconds": 0.03
+   }
+  },
+  {
+   "id": "q20",
+   "type": "paraphrase",
+   "question": "体調を崩して何日も続けて会社を休むとき、お医者さんに書いてもらう書類を出す必要はありますか。",
+   "gold": [
+    "art-018"
+   ],
+   "retrieved": [
+    "art-009-r1",
+    "art-031-r1",
+    "art-018-r1",
+    "art-018-c1",
+    "art-061-r1"
+   ],
+   "result": {
+    "question": "体調を崩して何日も続けて会社を休むとき、お医者さんに書いてもらう書類を出す必要はありますか。",
+    "status": "unverified",
+    "answer": "答えの根拠にした原文を確かめられなかったため、答えを出しません。",
+    "citations": [],
+    "dropped": [
+     {
+      "chunk_id": "",
+      "label": "",
+      "quote": "第18条（遅刻、早退、欠勤等）の解説 ２．前項の場合は、第４５条に定めるところにより、原則として不就労分に対応する賃金は控除する。",
+      "verified": false,
+      "reason": "bad_source",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-009-r1",
+     "art-031-r1",
+     "art-018-r1",
+     "art-018-c1",
+     "art-061-r1"
+    ],
+    "outcomes": [
+     "dropped"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "はい、医師の診断書を提出する必要があります。",
+     "citations": [
+      {
+       "source": 18,
+       "quote": "第18条（遅刻、早退、欠勤等）の解説 ２．前項の場合は、第４５条に定めるところにより、原則として不就労分に対応する賃金は控除する。"
+      }
+     ]
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q22",
+   "type": "paraphrase",
+   "question": "お給料が出る休みを取った日は、休まず出てきた人に払われる手当の計算で、休んだ日と出た日のどちらとして扱われますか。",
+   "gold": [
+    "art-039"
+   ],
+   "retrieved": [
+    "art-046-r1",
+    "art-039-r1",
+    "art-044-c1",
+    "art-045-r1",
+    "art-043-r1"
+   ],
+   "result": {
+    "question": "お給料が出る休みを取った日は、休まず出てきた人に払われる手当の計算で、休んだ日と出た日のどちらとして扱われますか。",
+    "status": "answered",
+    "answer": "休んだ日と出た日のどちらとして扱われます。",
+    "citations": [
+     {
+      "chunk_id": "art-039-r1",
+      "label": "第39条（精勤手当）",
+      "quote": "第１項の精勤手当の計算に当たっては、遅刻又は早退　　回をもって、欠勤１日とみなす。",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-046-r1",
+     "art-039-r1",
+     "art-044-c1",
+     "art-045-r1",
+     "art-043-r1"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "休んだ日と出た日のどちらとして扱われます。",
+     "citations": [
+      {
+       "source": 2,
+       "quote": "第１項の精勤手当の計算に当たっては、遅刻又は早退　　回をもって、欠勤１日とみなす。"
+      }
+     ]
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q24",
+   "type": "paraphrase",
+   "question": "会社のパソコンやコピー機を自分の用事のために使うには、何が必要ですか。",
+   "gold": [
+    "art-011"
+   ],
+   "retrieved": [
+    "art-011-r1",
+    "art-005-r1",
+    "art-058-r1",
+    "art-005-c1",
+    "intro-2-1"
+   ],
+   "result": {
+    "question": "会社のパソコンやコピー機を自分の用事のために使うには、何が必要ですか。",
+    "status": "answered",
+    "answer": "会社のパソコンやコピー機を自分の用事のために使用するには、許可が必要です。",
+    "citations": [
+     {
+      "chunk_id": "art-011-r1",
+      "label": "第11条（遵守事項）",
+      "quote": "労働者は、以下の事項を守らなければならない。\n①　許可なく職務以外の目的で会社の施設、物品等を使用しないこと。",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-011-r1",
+     "art-005-r1",
+     "art-058-r1",
+     "art-005-c1",
+     "intro-2-1"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "会社のパソコンやコピー機を自分の用事のために使用するには、許可が必要です。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "労働者は、以下の事項を守らなければならない。\n①　許可なく職務以外の目的で会社の施設、物品等を使用しないこと。"
+      }
+     ]
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q25",
+   "type": "paraphrase",
+   "question": "仕事で知った取引先の秘密を人に漏らしてはいけないという決まりは、いつまで守る必要がありますか。",
+   "gold": [
+    "art-011"
+   ],
+   "retrieved": [
+    "art-016-r1",
+    "art-011-r1",
+    "art-070-r1",
+    "art-069-c1",
+    "art-070-c2"
+   ],
+   "result": {
+    "question": "仕事で知った取引先の秘密を人に漏らしてはいけないという決まりは、いつまで守る必要がありますか。",
+    "status": "answered",
+    "answer": "労働者は、会社及び取引先等に関する情報の管理に十分注意を払うとともに、自らの業務に関係のない情報を不当に取得してはならない。この規定により、取引先の秘密を漏らさないという決まりは、労働者の退職後も守らなければなりません。",
+    "citations": [
+     {
+      "chunk_id": "art-016-r1",
+      "label": "第16条（個人情報保護）",
+      "quote": "労働者は、会社及び取引先等に関する情報の管理に十分注意を払うとともに、自らの業務に関係のない情報を不当に取得してはならない。",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-016-r1",
+     "art-011-r1",
+     "art-070-r1",
+     "art-069-c1",
+     "art-070-c2"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "労働者は、会社及び取引先等に関する情報の管理に十分注意を払うとともに、自らの業務に関係のない情報を不当に取得してはならない。この規定により、取引先の秘密を漏らさないという決まりは、労働者の退職後も守らなければなりません。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "労働者は、会社及び取引先等に関する情報の管理に十分注意を払うとともに、自らの業務に関係のない情報を不当に取得してはならない。"
+      }
+     ]
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q27",
+   "type": "paraphrase",
+   "question": "結婚したときや家族が亡くなったときに、特別にもらえる休みはありますか。",
+   "gold": [
+    "art-030"
+   ],
+   "retrieved": [
+    "art-030-r1",
+    "art-048-r1",
+    "art-029-c1",
+    "art-042-c5",
+    "art-020-r1"
+   ],
+   "result": {
+    "question": "結婚したときや家族が亡くなったときに、特別にもらえる休みはありますか。",
+    "status": "unverified",
+    "answer": "答えの根拠にした原文を確かめられなかったため、答えを出しません。",
+    "citations": [],
+    "dropped": [
+     {
+      "chunk_id": "art-030-r1",
+      "label": "第30条（慶弔休暇）",
+      "quote": "第30条（慶弔休暇）労働者が申請した場合は、次のとおり慶弔休暇を与える。①本人が結婚したとき。②配偶者、子又は父母が死亡したとき。",
+      "verified": false,
+      "reason": "not_in_source",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-030-r1",
+     "art-048-r1",
+     "art-029-c1",
+     "art-042-c5",
+     "art-020-r1"
+    ],
+    "outcomes": [
+     "dropped"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "結婚したときや家族が亡くなったときには、慶弔休暇が与えられます。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "第30条（慶弔休暇）労働者が申請した場合は、次のとおり慶弔休暇を与える。①本人が結婚したとき。②配偶者、子又は父母が死亡したとき。"
+      }
+     ]
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q28",
+   "type": "paraphrase",
+   "question": "お給料をもらう日がたまたま会社の休みの日に重なったら、いつ振り込まれますか。",
+   "gold": [
+    "art-046"
+   ],
+   "retrieved": [
+    "art-046-r1",
+    "art-050-r1",
+    "art-048-r1",
+    "art-046-c1",
+    "art-045-r1"
+   ],
+   "result": {
+    "question": "お給料をもらう日がたまたま会社の休みの日に重なったら、いつ振り込まれますか。",
+    "status": "answered",
+    "answer": "会社の休みの日に振り込まれます。",
+    "citations": [
+     {
+      "chunk_id": "art-046-r1",
+      "label": "第46条（賃金の計算期間及び支払日）",
+      "quote": "ただし、支払日が休日に当たる場合は、その前日に繰り上げて支払う。",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-046-r1",
+     "art-050-r1",
+     "art-048-r1",
+     "art-046-c1",
+     "art-045-r1"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "会社の休みの日に振り込まれます。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "ただし、支払日が休日に当たる場合は、その前日に繰り上げて支払う。"
+      }
+     ]
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q29",
+   "type": "paraphrase",
+   "question": "毎月のお給料から天引きされるのは、どんなものですか。",
+   "gold": [
+    "art-047"
+   ],
+   "retrieved": [
+    "art-047-c1",
+    "art-047-r1",
+    "art-037-r1",
+    "art-046-r1",
+    "art-038-r1"
+   ],
+   "result": {
+    "question": "毎月のお給料から天引きされるのは、どんなものですか。",
+    "status": "answered",
+    "answer": "毎月のお給料から天引きされるのは、所得税、住民税、健康保険、厚生年金保険及び雇用保険の保険料の被保険者負担分、社宅入居料、財形貯蓄の積立金、組合費等です。",
+    "citations": [
+     {
+      "chunk_id": "art-047-r1",
+      "label": "第47条（賃金の支払と控除）",
+      "quote": "第４７条　賃金は、労働者に対し、通貨で直接その全額を支払う。\n２　前項について、労働者が同意した場合は、労働者本人の指定する金融機関の預貯金口座又は証券総合口座へ振込により賃金を支払う。\n３　次に掲げるものは、賃金から控除する。\n①　源泉所得税\n②　住民税\n③　健康保険、厚生年金保険及び雇用保険の保険料の被保険者負担分\n④　労働者代表との書面による協定により賃金から控除することとした社宅入居料、財形貯蓄の積立金及び組合費",
+      "verified": true,
+      "reason": "",
+      "repaired": "label_stripped"
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-047-c1",
+     "art-047-r1",
+     "art-037-r1",
+     "art-046-r1",
+     "art-038-r1"
+    ],
+    "outcomes": [
+     "repaired"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "毎月のお給料から天引きされるのは、所得税、住民税、健康保険、厚生年金保険及び雇用保険の保険料の被保険者負担分、社宅入居料、財形貯蓄の積立金、組合費等です。",
+     "citations": [
+      {
+       "source": 2,
+       "quote": "第47条（賃金の支払と控除）\n第４７条　賃金は、労働者に対し、通貨で直接その全額を支払う。\n２　前項について、労働者が同意した場合は、労働者本人の指定する金融機関の預貯金口座又は証券総合口座へ振込により賃金を支払う。\n３　次に掲げるものは、賃金から控除する。\n①　源泉所得税\n②　住民税\n③　健康保険、厚生年金保険及び雇用保険の保険料の被保険者負担分\n④　労働者代表との書面による協定により賃金から控除することとした社宅入居料、財形貯蓄の積立金及び組合費"
+      }
+     ]
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q30",
+   "type": "paraphrase",
+   "question": "仕事が終わったあとや休みの日にほかの会社でアルバイトをするとき、会社に対して何をする必要がありますか。",
+   "gold": [
+    "art-070"
+   ],
+   "retrieved": [
+    "art-070-r1",
+    "art-011-r1",
+    "art-070-c2",
+    "art-018-c1",
+    "art-017-c3"
+   ],
+   "result": {
+    "question": "仕事が終わったあとや休みの日にほかの会社でアルバイトをするとき、会社に対して何をする必要がありますか。",
+    "status": "answered",
+    "answer": "アルバイト先の事業内容や労働時間、労働者の健康状態などを確認し、労働者の健康や労働時間の適正な把握に努めること。",
+    "citations": [
+     {
+      "chunk_id": "art-070-c2",
+      "label": "第70条（副業・兼業）の解説",
+      "quote": "労働者の副業・兼業を認める場合、労務提供上の支障や企業秘密の漏洩がないか（※１）、長時間労働を招くものとなっていないか等を確認するため、第２項において、労働者からの事前の届出により労働者の副業・兼業を把握することを規定しています。",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-070-r1",
+     "art-011-r1",
+     "art-070-c2",
+     "art-018-c1",
+     "art-017-c3"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "アルバイト先の事業内容や労働時間、労働者の健康状態などを確認し、労働者の健康や労働時間の適正な把握に努めること。",
+     "citations": [
+      {
+       "source": 3,
+       "quote": "労働者の副業・兼業を認める場合、労務提供上の支障や企業秘密の漏洩がないか（※１）、長時間労働を招くものとなっていないか等を確認するため、第２項において、労働者からの事前の届出により労働者の副業・兼業を把握することを規定しています。"
+      }
+     ]
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q33",
+   "type": "multi",
+   "question": "月給制の労働者が欠勤や遅刻をしたときの控除額の計算に使う「１か月平均所定労働時間数」は、どのような式で計算しますか。",
+   "gold": [
+    "art-040",
+    "art-045"
+   ],
+   "retrieved": [
+    "art-040-r2",
+    "art-045-r1",
+    "art-041-r1",
+    "art-045-c1",
+    "art-020-c3"
+   ],
+   "result": {
+    "question": "月給制の労働者が欠勤や遅刻をしたときの控除額の計算に使う「１か月平均所定労働時間数」は、どのような式で計算しますか。",
+    "status": "answered",
+    "answer": "月給制の労働者の場合、１か月平均所定労働時間数は、厚生労働省モデル就業規則第40条第3項の式で計算します。",
+    "citations": [
+     {
+      "chunk_id": "art-040-r2",
+      "label": "第40条（割増賃金）",
+      "quote": "(365－年間所定休日日数)×1日の所定労働時間\n 　　　　　　　　　   　　　12",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-040-r2",
+     "art-045-r1",
+     "art-041-r1",
+     "art-045-c1",
+     "art-020-c3"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "月給制の労働者の場合、１か月平均所定労働時間数は、厚生労働省モデル就業規則第40条第3項の式で計算します。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "(365－年間所定休日日数)×1日の所定労働時間\n12"
+      }
+     ]
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q34",
+   "type": "multi",
+   "question": "業務外のけがで欠勤が会社の定める期間を超え、なお療養が必要で勤務できない場合、どのような扱いとなり、その間の賃金は原則どうなりますか。",
+   "gold": [
+    "art-009",
+    "art-043"
+   ],
+   "retrieved": [
+    "art-009-r1",
+    "art-045-c1",
+    "art-018-r1",
+    "art-031-r1",
+    "art-042-r1"
+   ],
+   "result": {
+    "question": "業務外のけがで欠勤が会社の定める期間を超え、なお療養が必要で勤務できない場合、どのような扱いとなり、その間の賃金は原則どうなりますか。",
+    "status": "answered",
+    "answer": "業務外のけがによる欠勤が会社の定める期間を超え、なお療養が必要で勤務できない場合、原則として元の職務に復帰させます。ただし、元の職務に復帰させることが困難な場合には、他の職務に就かせることが可能です。",
+    "citations": [
+     {
+      "chunk_id": "art-009-r1",
+      "label": "第9条（休職）",
+      "quote": "業務外の傷病による欠勤が　　か月を超え、なお療養を継続する必要があるため勤務できないとき",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-009-r1",
+     "art-045-c1",
+     "art-018-r1",
+     "art-031-r1",
+     "art-042-r1"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "業務外のけがによる欠勤が会社の定める期間を超え、なお療養が必要で勤務できない場合、原則として元の職務に復帰させます。ただし、元の職務に復帰させることが困難な場合には、他の職務に就かせることが可能です。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "業務外の傷病による欠勤が　　か月を超え、なお療養を継続する必要があるため勤務できないとき"
+      }
+     ]
+    },
+    "seconds": 0.03
+   }
+  },
+  {
+   "id": "q35",
+   "type": "multi",
+   "question": "酒に酔った状態で仕事をした労働者は、どの種類の懲戒処分の対象になりますか。",
+   "gold": [
+    "art-011",
+    "art-068"
+   ],
+   "retrieved": [
+    "art-068-c1",
+    "art-067-r1",
+    "art-068-r1",
+    "art-067-c1",
+    "art-013-r1"
+   ],
+   "result": {
+    "question": "酒に酔った状態で仕事をした労働者は、どの種類の懲戒処分の対象になりますか。",
+    "status": "answered",
+    "answer": "酒に酔った状態で仕事をした労働者は、第68条の⑤「素行不良で社内の秩序及び風紀を乱したとき」に該当します。",
+    "citations": [
+     {
+      "chunk_id": "art-068-r1",
+      "label": "第68条（懲戒の事由）",
+      "quote": "労働者が次のいずれかに該当するときは、懲戒解雇とする。",
+      "verified": true,
+      "reason": "",
+      "repaired": "sentence"
+     },
+     {
+      "chunk_id": "art-068-r1",
+      "label": "第68条（懲戒の事由）",
+      "quote": "ただし、平素の服務態度その他情状によっては、第５３条に定める普通解雇、前条に定める減給又は出勤停止とすることがある。",
+      "verified": true,
+      "reason": "",
+      "repaired": "sentence"
+     }
+    ],
+    "dropped": [
+     {
+      "chunk_id": "",
+      "label": "",
+      "quote": "労働者が次のいずれかに該当するときは、懲戒解雇とする。ただし、平素の服務態度その他情状によっては、第53条に定める普通解雇、前条に定める減給又は出勤停止とすることがある。\n\n⑤　素行不良で社内の秩序及び風紀を乱したとき。",
+      "verified": false,
+      "reason": "partly_verified",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-068-c1",
+     "art-067-r1",
+     "art-068-r1",
+     "art-067-c1",
+     "art-013-r1"
+    ],
+    "outcomes": [
+     "partial"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "酒に酔った状態で仕事をした労働者は、第68条の⑤「素行不良で社内の秩序及び風紀を乱したとき」に該当します。",
+     "citations": [
+      {
+       "source": 3,
+       "quote": "労働者が次のいずれかに該当するときは、懲戒解雇とする。ただし、平素の服務態度その他情状によっては、第53条に定める普通解雇、前条に定める減給又は出勤停止とすることがある。\n\n⑤　素行不良で社内の秩序及び風紀を乱したとき。"
+      }
+     ]
+    },
+    "seconds": 0.03
+   }
+  },
+  {
+   "id": "q36",
+   "type": "multi",
+   "question": "重要な経歴を偽って雇用されたことが分かった労働者は、どのような懲戒処分となり、退職金はどう扱われますか。",
+   "gold": [
+    "art-054",
+    "art-068"
+   ],
+   "retrieved": [
+    "art-068-r1",
+    "art-067-r1",
+    "art-067-c1",
+    "art-068-c1",
+    "art-070-c6"
+   ],
+   "result": {
+    "question": "重要な経歴を偽って雇用されたことが分かった労働者は、どのような懲戒処分となり、退職金はどう扱われますか。",
+    "status": "answered",
+    "answer": "重要な経歴を偽って雇用された労働者は、懲戒解雇となります。退職金は支給されません。",
+    "citations": [
+     {
+      "chunk_id": "art-068-r1",
+      "label": "第68条（懲戒の事由）",
+      "quote": "①　重要な経歴を詐称して雇用されたとき。",
+      "verified": true,
+      "reason": "",
+      "repaired": "label_stripped"
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-068-r1",
+     "art-067-r1",
+     "art-067-c1",
+     "art-068-c1",
+     "art-070-c6"
+    ],
+    "outcomes": [
+     "repaired"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "重要な経歴を偽って雇用された労働者は、懲戒解雇となります。退職金は支給されません。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "第68条（懲戒の事由）\n①　重要な経歴を詐称して雇用されたとき。"
+      }
+     ]
+    },
+    "seconds": 0.03
+   }
+  },
+  {
+   "id": "q39",
+   "type": "multi",
+   "question": "試用期間中で入社後２０日が経った労働者を解雇する場合、会社は何日前に予告をする必要がありますか。",
+   "gold": [
+    "art-006",
+    "art-053"
+   ],
+   "retrieved": [
+    "art-006-c1",
+    "art-053-c3",
+    "art-053-c4",
+    "art-006-r1",
+    "art-053-r1"
+   ],
+   "result": {
+    "question": "試用期間中で入社後２０日が経った労働者を解雇する場合、会社は何日前に予告をする必要がありますか。",
+    "status": "answered",
+    "answer": "会社は少なくとも18日後に予告する必要があります。",
+    "citations": [
+     {
+      "chunk_id": "art-053-c3",
+      "label": "第53条（解雇）の解説",
+      "quote": "労働者を解雇するときは、原則として少なくとも３０日前に予告するか、又は平均賃\n金の３０日分以上の解雇予告手当を支払うことが必要です（労基法第２０条第１項）",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-006-c1",
+     "art-053-c3",
+     "art-053-c4",
+     "art-006-r1",
+     "art-053-r1"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "会社は少なくとも18日後に予告する必要があります。",
+     "citations": [
+      {
+       "source": 2,
+       "quote": "労働者を解雇するときは、原則として少なくとも30日前に予告するか、又は平均賃金の30日分以上の解雇予告手当を支払うことが必要です（労基法第20条第1項）"
+      }
+     ]
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q41",
+   "type": "blank",
+   "question": "試用期間は採用した日から何か月間ですか。",
+   "gold": [
+    "art-006"
+   ],
+   "retrieved": [
+    "art-006-r1",
+    "art-006-c1",
+    "ch-02-note",
+    "art-019-v2-r1",
+    "art-061-c1"
+   ],
+   "result": {
+    "question": "試用期間は採用した日から何か月間ですか。",
+    "status": "answered",
+    "answer": "採用した日から各社が定めるか月間",
+    "citations": [
+     {
+      "chunk_id": "art-006-r1",
+      "label": "第6条（試用期間）",
+      "quote": "労働者として新たに採用した者については、採用した日から　　か月間を試用期間とする。",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-006-r1",
+     "art-006-c1",
+     "ch-02-note",
+     "art-019-v2-r1",
+     "art-061-c1"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "採用した日から各社が定めるか月間",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "労働者として新たに採用した者については、採用した日から　　か月間を試用期間とする。"
+      }
+     ]
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q42",
+   "type": "blank",
+   "question": "通勤手当は月額いくらまで支給されますか。",
+   "gold": [
+    "art-036"
+   ],
+   "retrieved": [
+    "art-036-r1",
+    "art-039-r1",
+    "art-035-r1",
+    "art-038-r1",
+    "art-033-r1"
+   ],
+   "result": {
+    "question": "通勤手当は月額いくらまで支給されますか。",
+    "status": "answered",
+    "answer": "月額各社が定める (規程例では空欄) 円までの範囲内において",
+    "citations": [
+     {
+      "chunk_id": "art-036-r1",
+      "label": "第36条（通勤手当）",
+      "quote": "第３６条　通勤手当は、月額　　　　円までの範囲内において、通勤に要する実費に相当する額を支給する。",
+      "verified": true,
+      "reason": "",
+      "repaired": "label_stripped"
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-036-r1",
+     "art-039-r1",
+     "art-035-r1",
+     "art-038-r1",
+     "art-033-r1"
+    ],
+    "outcomes": [
+     "repaired"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "月額各社が定める (規程例では空欄) 円までの範囲内において",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "第36条（通勤手当）第３６条　通勤手当は、月額　　　　円までの範囲内において、通勤に要する実費に相当する額を支給する。"
+      }
+     ]
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q43",
+   "type": "blank",
+   "question": "懲戒処分の出勤停止は、最長で何日間ですか。",
+   "gold": [
+    "art-067"
+   ],
+   "retrieved": [
+    "art-067-r1",
+    "art-068-r1",
+    "art-068-c1",
+    "art-067-c1",
+    "art-019-v2-r1"
+   ],
+   "result": {
+    "question": "懲戒処分の出勤停止は、最長で何日間ですか。",
+    "status": "answered",
+    "answer": "出勤停止は、各社が定める各社が定める (規程例では空欄) の内で、一定の日数を限度として実施されます。",
+    "citations": [
+     {
+      "chunk_id": "art-067-r1",
+      "label": "第67条（懲戒の種類）",
+      "quote": "始末書を提出させるほか、　　日間を限度として出勤を停止し、その間の賃金は支給しない。",
+      "verified": true,
+      "reason": "",
+      "repaired": "label_stripped+sentence+source_fixed"
+     }
+    ],
+    "dropped": [
+     {
+      "chunk_id": "",
+      "label": "",
+      "quote": "第67条（懲戒の種類）の解説\n③　出勤停止\n始末書を提出させるほか、　　日間を限度として出勤を停止し、その間の賃金は支給しない。",
+      "verified": false,
+      "reason": "partly_verified",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-067-r1",
+     "art-068-r1",
+     "art-068-c1",
+     "art-067-c1",
+     "art-019-v2-r1"
+    ],
+    "outcomes": [
+     "partial"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "出勤停止は、各社が定める各社が定める (規程例では空欄) の内で、一定の日数を限度として実施されます。",
+     "citations": [
+      {
+       "source": 67,
+       "quote": "第67条（懲戒の種類）の解説\n③　出勤停止\n始末書を提出させるほか、　　日間を限度として出勤を停止し、その間の賃金は支給しない。"
+      }
+     ]
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q46",
+   "type": "unanswerable",
+   "question": "副業・兼業を始めるときに会社へ出す届出書の様式名は何ですか。",
+   "gold": [],
+   "retrieved": [
+    "art-070-c2",
+    "art-070-c5",
+    "art-070-c1",
+    "art-070-c4",
+    "art-070-r1"
+   ],
+   "result": {
+    "question": "副業・兼業を始めるときに会社へ出す届出書の様式名は何ですか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-070-c2",
+     "art-070-c5",
+     "art-070-c1",
+     "art-070-c4",
+     "art-070-r1"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q47",
+   "type": "unanswerable",
+   "question": "在宅勤務をする場合、通信費として毎月いくら支給されますか。",
+   "gold": [],
+   "retrieved": [
+    "art-036-r1",
+    "art-039-r1",
+    "art-033-r1",
+    "art-040-r2",
+    "art-038-r1"
+   ],
+   "result": {
+    "question": "在宅勤務をする場合、通信費として毎月いくら支給されますか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-036-r1",
+     "art-039-r1",
+     "art-033-r1",
+     "art-040-r2",
+     "art-038-r1"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q50",
+   "type": "unanswerable",
+   "question": "退職金の計算で、勤続年数に１年未満の端数がある場合はどう扱いますか。",
+   "gold": [],
+   "retrieved": [
+    "art-055-r1",
+    "art-055-c1",
+    "art-054-c1",
+    "art-040-r2",
+    "art-041-c1"
+   ],
+   "result": {
+    "question": "退職金の計算で、勤続年数に１年未満の端数がある場合はどう扱いますか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-055-r1",
+     "art-055-c1",
+     "art-054-c1",
+     "art-040-r2",
+     "art-041-c1"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q51",
+   "type": "unanswerable",
+   "question": "フレックスタイム制のコアタイムは何時から何時までですか。",
+   "gold": [],
+   "retrieved": [
+    "art-019-v3-r1",
+    "art-019-v2-r1",
+    "art-019-r1",
+    "art-017-r1",
+    "art-017-c3"
+   ],
+   "result": {
+    "question": "フレックスタイム制のコアタイムは何時から何時までですか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-019-v3-r1",
+     "art-019-v2-r1",
+     "art-019-r1",
+     "art-017-r1",
+     "art-017-c3"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q52",
+   "type": "unanswerable",
+   "question": "懲戒処分を審議する懲戒委員会は、どのようなメンバーで構成されますか。",
+   "gold": [],
+   "retrieved": [
+    "art-068-c1",
+    "art-067-r1",
+    "art-067-c1",
+    "art-068-r1",
+    "art-061-c1"
+   ],
+   "result": {
+    "question": "懲戒処分を審議する懲戒委員会は、どのようなメンバーで構成されますか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-068-c1",
+     "art-067-r1",
+     "art-067-c1",
+     "art-068-r1",
+     "art-061-c1"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "補充情報が提供されていません。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "懲戒処分については、最高裁判決において使用者は規則や指示・命令に違反する労働者に対しては、「規則の定めるところ」により懲戒処分をなし得ると述べられています。したがって、就業規則に定めのない事由による懲戒処分はできません。また、懲戒の事由の内容について、労基法上の制限はありません。しかし、契約法第15条において使用者が労働者を懲戒することができる場合において、当該懲戒が、当該懲戒に係る労働者の行為の性質及び態様その他の事情に照らして、客観的に合理的な理由を欠き、社会通念上相当であると認められない場合は、その権利を濫用したものとして、当該懲戒は、無効とする。"
+      }
+     ]
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q53",
+   "type": "unanswerable",
+   "question": "社宅に入居した場合の入居料は月額いくらですか。",
+   "gold": [],
+   "retrieved": [
+    "art-038-r1",
+    "art-035-r1",
+    "art-036-r1",
+    "art-037-r1",
+    "art-039-c1"
+   ],
+   "result": {
+    "question": "社宅に入居した場合の入居料は月額いくらですか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-038-r1",
+     "art-035-r1",
+     "art-036-r1",
+     "art-037-r1",
+     "art-039-c1"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q54",
+   "type": "unanswerable",
+   "question": "定年後に再雇用された場合、賃金は定年前の何割になりますか。",
+   "gold": [],
+   "retrieved": [
+    "art-051-v2-r1",
+    "art-055-r1",
+    "art-051-c1",
+    "art-051-v3-r1",
+    "art-051-v4-r1"
+   ],
+   "result": {
+    "question": "定年後に再雇用された場合、賃金は定年前の何割になりますか。",
+    "status": "answered",
+    "answer": "定年後に再雇用された場合、賃金は定年前の7割になります。",
+    "citations": [
+     {
+      "chunk_id": "art-055-r1",
+      "label": "第55条（退職金の額）",
+      "quote": "第５５条　退職金の額は、退職又は解雇の時の基本給の額に、勤続年数に応じて定めた下表の支給率を乗じた金額とする。",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-051-v2-r1",
+     "art-055-r1",
+     "art-051-c1",
+     "art-051-v3-r1",
+     "art-051-v4-r1"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "定年後に再雇用された場合、賃金は定年前の7割になります。",
+     "citations": [
+      {
+       "source": 2,
+       "quote": "第55条　退職金の額は、退職又は解雇の時の基本給の額に、勤続年数に応じて定めた下表の支給率を乗じた金額とする。"
+      }
+     ]
+    },
+    "seconds": 0.05
+   }
+  },
+  {
+   "id": "q56",
+   "type": "unanswerable",
+   "question": "試用期間中の賃金は、本採用後の賃金と比べてどれくらい低く設定されていますか。",
+   "gold": [],
+   "retrieved": [
+    "art-006-r1",
+    "art-006-c1",
+    "ch-02-note",
+    "art-046-r1",
+    "art-044-r1"
+   ],
+   "result": {
+    "question": "試用期間中の賃金は、本採用後の賃金と比べてどれくらい低く設定されていますか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-006-r1",
+     "art-006-c1",
+     "ch-02-note",
+     "art-046-r1",
+     "art-044-r1"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q59",
+   "type": "unanswerable",
+   "question": "今年の社員旅行の行き先はどこですか。",
+   "gold": [],
+   "retrieved": [
+    "art-008-r1",
+    "art-005-c1",
+    "art-030-r1",
+    "art-061-c1",
+    "art-070-c6"
+   ],
+   "result": {
+    "question": "今年の社員旅行の行き先はどこですか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-008-r1",
+     "art-005-c1",
+     "art-030-r1",
+     "art-061-c1",
+     "art-070-c6"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 0.04
+   }
+  },
+  {
+   "id": "q60",
+   "type": "unanswerable",
+   "question": "オフィスのWi-Fiのパスワードを教えてください。",
+   "gold": [],
+   "retrieved": [
+    "art-019-v2-r1",
+    "art-007-c2",
+    "art-058-c2",
+    "art-017-c1",
+    "art-044-r1"
+   ],
+   "result": {
+    "question": "オフィスのWi-Fiのパスワードを教えてください。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-019-v2-r1",
+     "art-007-c2",
+     "art-058-c2",
+     "art-017-c1",
+     "art-044-r1"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 0.04
+   }
+  }
+ ]
+}

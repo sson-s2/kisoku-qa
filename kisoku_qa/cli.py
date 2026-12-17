@@ -54,7 +54,7 @@ def main(argv: list[str] | None = None) -> None:
         from .pipeline import DEFAULT_CONFIG, make
 
         settings, retriever, llm = make(args.config or DEFAULT_CONFIG)
-        result = answer(args.question, retriever, llm, k=settings.k, repair=settings.repair)
+        result = answer(args.question, retriever, llm, k=settings.k, repair=settings.repair, prompt=settings.prompt)
         if args.json:
             json.dump(result.to_dict(), sys.stdout, ensure_ascii=False, indent=2)
             print()

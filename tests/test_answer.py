@@ -71,3 +71,50 @@ def test_prompt_carries_numbered_excerpts(chunks):
     answer("試用期間", _retriever(chunks), llm, k=3)
     user = llm.calls[0][1]
     assert "[1] " in user and "[3] " in user and "[4] " not in user
+
+
+def _hits_for(chunks, ids):
+    from kisoku_qa.retrieve import Hit
+
+    by = {c.id: c for c in chunks}
+    return [Hit(by[i], 1.0) for i in ids]
+
+
+def test_repair_strips_copied_label(chunks):
+    from kisoku_qa.answer import assemble
+
+    hits = _hits_for(chunks, ["art-006-r1", "art-053-r1"])
+    raw = {"found": True, "answer": "通算します。",
+           "citations": [{"source": 1, "quote": "第6条（試用期間）\n試用期間は、勤続年数に通算する。"}]}
+    assert assemble("q", hits, raw, repair=False).status == "unverified"
+    res = assemble("q", hits, raw, repair=True)
+    assert res.status == "answered"
+    assert res.citations[0].repaired == "label_stripped"
+    assert res.citations[0].quote == "試用期間は、勤続年数に通算する。"
+
+
+def test_repair_fixes_wrong_source_number(chunks):
+    from kisoku_qa.answer import assemble
+
+    hits = _hits_for(chunks, ["art-053-r1", "art-006-r1"])
+    raw = {"found": True, "answer": "通算します。", "citations": [{"source": 1, "quote": "試用期間は、勤続年数に通算する。"}]}
+    res = assemble("q", hits, raw, repair=True)
+    assert res.citations[0].chunk_id == "art-006-r1" and res.citations[0].repaired == "source_fixed"
+
+
+def test_repair_does_not_rescue_paraphrase(chunks):
+    from kisoku_qa.answer import assemble
+
+    hits = _hits_for(chunks, ["art-006-r1"])
+    raw = {"found": True, "answer": "x", "citations": [{"source": 1, "quote": "試用期間は勤続年数に含める。"}]}
+    assert assemble("q", hits, raw, repair=True).status == "unverified"
+
+
+def test_cached_llm_reuses_reply(tmp_path):
+    from kisoku_qa.llm import CachedLLM
+
+    inner = FakeProvider({"found": False, "answer": "", "citations": []})
+    llm = CachedLLM(inner, tmp_path)
+    llm.chat_json("s", "u", {})
+    llm.chat_json("s", "u", {})
+    assert (llm.hits, llm.misses, len(inner.calls)) == (1, 1, 1)

@@ -27,7 +27,7 @@ def main(config: str = DEFAULT_CONFIG) -> None:
     settings, retriever, llm = make(config)
     items = []
     for q in QUESTIONS:
-        res = answer(q, retriever, llm, k=settings.k, repair=settings.repair)
+        res = answer(q, retriever, llm, k=settings.k, repair=settings.repair, prompt=settings.prompt)
         items.append(to_view(res, chunks()))
         print(f"{res.status:10} {q}", flush=True)
     meta = {"date": dt.date.today().isoformat(), "config": settings.name, "chat_model": llm.chat_model,

@@ -66,7 +66,7 @@ def retrieval_metrics(questions: list[dict[str, Any]], retrieved: dict[str, list
 
 def generation_metrics(questions: list[dict[str, Any]], results: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """引用の正しさ (落とす前)・引用した条の正しさ・答えの正しさの代用・書いていない事の扱い。"""
-    raw_quotes = verified = strict = 0
+    outcomes: dict[str, int] = {"exact": 0, "repaired": 0, "partial": 0, "dropped": 0}
     cited = cited_gold = 0
     ans = [q for q in questions if q["type"] in ("direct", "paraphrase", "multi")]
     blanks = [q for q in questions if q["type"] == "blank"]
@@ -74,13 +74,12 @@ def generation_metrics(questions: list[dict[str, Any]], results: dict[str, dict[
     answerable = ans + blanks
     for q in questions:
         r = results[q["id"]]
-        if r["raw"].get("found"):
-            raw_quotes += len(r["citations"]) + len(r["dropped"])
-            verified += len(r["citations"])
-            strict += sum(1 for c in r["citations"] if not c.get("repaired"))
+        for o in r.get("outcomes", []):
+            outcomes[o] += 1
         for c in r["citations"]:
             cited += 1
             cited_gold += article_key(c["chunk_id"]) in q["gold_articles"]
+    total = sum(outcomes.values())
 
     def answered(q: dict[str, Any]) -> bool:
         return results[q["id"]]["status"] == "answered"
@@ -96,8 +95,9 @@ def generation_metrics(questions: list[dict[str, Any]], results: dict[str, dict[
         return grounded(q) and any(w in results[q["id"]]["answer"] for w in BLANK_WORDS)
 
     return {
-        "quote_valid_strict": [strict, raw_quotes],  # モデルが出した引用のうち、そのままで原文に在った数
-        "quote_valid": [verified, raw_quotes],  # 付け直し (見出しを外す・番号を直す) の後で原文に在った数
+        "quote_valid_strict": [outcomes["exact"], total],  # モデルが出した引用のうち、そのままで原文に在った数
+        "quote_valid": [outcomes["exact"] + outcomes["repaired"], total],  # 見出しを外す・番号を直した後で全体が在った数
+        "quote_partial": [outcomes["partial"], total],  # 文に分けて一部の文だけ在った数 (在った文だけ出す)
         "cited_article_correct": [cited_gold, cited],  # 確かめた引用のうち正解の条の数
         "grounded": [sum(map(grounded, ans)), len(ans)],  # 正解の条を確かめた引用つきで答えた
         "correct": [sum(map(correct, ans)), len(ans)],  # 上に加え、答えに正解の語を含む
@@ -140,7 +140,7 @@ def run(config: str, split: str, retrieval_only: bool = False, final: bool = Fal
         if not retrieval_only:
             t0 = time.time()
             res = answer(q["question"], retriever, llm, k=settings.k, query=settings.query_rewrite(q["question"]),
-                         repair=settings.repair)
+                         repair=settings.repair, prompt=settings.prompt)
             d = res.to_dict()
             d["seconds"] = round(time.time() - t0, 2)
             results[q["id"]] = d

@@ -53,7 +53,7 @@ def health() -> dict[str, Any]:
 def ask(req: AskRequest) -> dict[str, Any]:
     settings, retriever, llm = _pipeline()
     try:
-        result = answer(req.question.strip(), retriever, llm, k=settings.k, repair=settings.repair)
+        result = answer(req.question.strip(), retriever, llm, k=settings.k, repair=settings.repair, prompt=settings.prompt)
     except Exception as e:  # ollama が止まっている時など
         raise HTTPException(status_code=503, detail=f"LLM に繋がりません: {type(e).__name__}") from e
     return to_view(result, chunks())
