@@ -52,7 +52,8 @@ class OllamaProvider:
         """評価の記録に残すため、使ったモデルの digest を引く。"""
         tags = self.client.get(f"{self.url}/api/tags").json().get("models", [])
         digests = {m["name"]: m.get("digest", "") for m in tags}
-        return {"chat_model": self.chat_model, "chat_digest": digests.get(self.chat_model, ""),
+        version = self.client.get(f"{self.url}/api/version").json().get("version", "")
+        return {"ollama_version": version, "chat_model": self.chat_model, "chat_digest": digests.get(self.chat_model, ""),
                 "embed_model": self.embed_model, "embed_digest": digests.get(self.embed_model, "")}
 
 

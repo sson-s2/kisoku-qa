@@ -1,4 +1,4 @@
-.PHONY: setup test ingest models eval-retrieval eval serve demo check
+.PHONY: setup test ingest models serve eval report demo
 
 setup:          ## 依存を入れる (Python 3.12 を uv が用意する)
 	uv sync
@@ -13,5 +13,14 @@ models:         ## 手元の LLM を落とす (計 約2.6GB)
 	ollama pull qwen2.5:3b
 	ollama pull qwen3-embedding:0.6b
 
-serve:          ## 画面を立てる http://127.0.0.1:8000
+serve:          ## 画面を立てる http://127.0.0.1:8000 (ollama serve が要る)
 	uv run kisoku-qa serve
+
+eval:           ## 開発用の問いで既定の設定 (v5) を測る (ollama serve が要る)
+	uv run kisoku-qa eval --config v5
+
+report:         ## eval/runs/ から eval/RESULTS.md と README の表を作る
+	uv run kisoku-qa report
+
+demo:           ## 画面の見本 web/demo-data.js を実際に走らせて作り直す (ollama serve が要る)
+	uv run kisoku-qa record-demo

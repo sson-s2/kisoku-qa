@@ -17,8 +17,8 @@ class Settings:
     k: int  # LLM に渡す抜粋の数
     note: str
     repair: bool | str = False  # True: 見出しの写し込みを外し番号違いを付け直す / "sentence": さらに文ごとに確かめる
-    query_prefix: str = ""
-    prompt: str = "p1"  # 指示文の版 (answer.PROMPTS)  # 埋め込みで問いの前に付ける指示 (qwen3-embedding の推奨の形)
+    query_prefix: str = ""  # 埋め込みで問いの前に付ける指示 (qwen3-embedding の推奨の形)
+    prompt: str = "p1"  # 指示文の版 (answer.PROMPTS)
 
     def query_rewrite(self, question: str) -> str:
         """検索に使う文字。今は問いをそのまま使う。"""

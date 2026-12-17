@@ -61,6 +61,7 @@ summary { cursor: pointer; color: var(--accent); }
 mark { background: var(--mark); padding: 0 1px; }
 .dropped blockquote { border-left-color: var(--warn); color: var(--muted); }
 .retrieved ol { margin: 4px 0; padding-left: 22px; color: var(--muted); }
+.caution { font-size: 0.85rem; color: var(--warn); background: #fff8dc; border-radius: 6px; padding: 6px 10px; }
 .loading, .error { padding: 12px; }
 .error { color: #b42318; }
 .foot { color: var(--muted); font-size: 0.8rem; padding-bottom: 32px; }

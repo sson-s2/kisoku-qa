@@ -118,3 +118,18 @@ def test_cached_llm_reuses_reply(tmp_path):
     llm.chat_json("s", "u", {})
     llm.chat_json("s", "u", {})
     assert (llm.hits, llm.misses, len(inner.calls)) == (1, 1, 1)
+
+
+def test_sentence_repair_keeps_only_real_sentences_and_flags_it(chunks):
+    """q19 の形: 頭の文が問いの言い回しを混ぜた作文、続く文は原文どおり。在る文だけ出し、落とした事を記録する。"""
+    from kisoku_qa.answer import assemble
+
+    hits = _hits_for(chunks, ["art-006-r1"])
+    quote = "最初のお試しの期間に不適格と認めた者は解雇することがある。ただし、入社後１４日を経過した者については、第５３条第２項に定める手続によって行う。"
+    raw = {"found": True, "answer": "解雇されることがあります。", "citations": [{"source": 1, "quote": quote}]}
+    assert assemble("q", hits, raw, repair=True).status == "unverified"
+    res = assemble("q", hits, raw, repair="sentence")
+    assert res.status == "answered"
+    assert [c.quote for c in res.citations] == ["ただし、入社後１４日を経過した者については、第５３条第２項に定める手続によって行う。"]
+    assert res.outcomes == ["partial"]
+    assert any(d.reason == "partly_verified" for d in res.dropped)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import asdict, dataclass, field
-from typing import Any
+from typing import Any, Callable
 
 from .llm import LLM
 from .normalize import find_span, normalize
@@ -58,6 +58,11 @@ SYSTEM_PROMPT_V2 = """あなたは厚生労働省「モデル就業規則」の�
 空欄の扱い: 質問の答えが規程例で空欄になっている時は、answer に「各社が定める (規程例では空欄)」と書く"""
 
 
+def build_prompt(question: str, hits: list[Hit]) -> str:
+    parts = [f"[{i}] {h.chunk.label}\n{h.chunk.text}" for i, h in enumerate(hits, 1)]
+    return "抜粋:\n\n" + "\n\n".join(parts) + f"\n\n質問: {question}"
+
+
 def build_prompt_v2(question: str, hits: list[Hit]) -> str:
     parts = [f"[{i}] 出典: {h.chunk.label}\n{h.chunk.text}" for i, h in enumerate(hits, 1)]
     return "抜粋:\n\n" + "\n\n".join(parts) + f"\n\n質問: {question}"
@@ -71,8 +76,11 @@ SYSTEM_PROMPT_V3 = SYSTEM_PROMPT.replace(
 )
 assert SYSTEM_PROMPT_V3 != SYSTEM_PROMPT
 
-PROMPTS = {"p1": (SYSTEM_PROMPT, "build_prompt"), "p2": (SYSTEM_PROMPT_V2, "build_prompt_v2"),
-           "p3": (SYSTEM_PROMPT_V3, "build_prompt")}
+PROMPTS: dict[str, tuple[str, Callable[[str, list[Hit]], str]]] = {
+    "p1": (SYSTEM_PROMPT, build_prompt),
+    "p2": (SYSTEM_PROMPT_V2, build_prompt_v2),
+    "p3": (SYSTEM_PROMPT_V3, build_prompt),
+}
 
 
 @dataclass
@@ -100,9 +108,6 @@ class Answer:
         return asdict(self)
 
 
-def build_prompt(question: str, hits: list[Hit]) -> str:
-    parts = [f"[{i}] {h.chunk.label}\n{h.chunk.text}" for i, h in enumerate(hits, 1)]
-    return "抜粋:\n\n" + "\n\n".join(parts) + f"\n\n質問: {question}"
 
 
 def verify_quote(quote: str, source_text: str) -> tuple[bool, str]:
@@ -120,7 +125,7 @@ def answer(question: str, retriever: Retriever, llm: LLM, k: int = 5, query: str
     """query を渡すと、検索だけはそれで引く。repair は引用の付け直し (下の _repair)、prompt は指示文の版。"""
     hits = retriever.search(query or question, k)
     system, builder = PROMPTS[prompt]
-    raw = llm.chat_json(system, globals()[builder](question, hits), SCHEMA)
+    raw = llm.chat_json(system, builder(question, hits), SCHEMA)
     return assemble(question, hits, raw, repair)
 
 

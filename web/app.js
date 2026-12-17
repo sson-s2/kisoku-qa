@@ -46,6 +46,9 @@ function render(data, note) {
   card.append(head);
   card.append(el("p", "question", `Q. ${data.question}`));
   card.append(el("p", "answer", data.answer));
+  if ((data.dropped || []).some((d) => d.reason === "partly_verified")) {
+    card.append(el("p", "caution", "引用の一部は原文に無かったため、原文に在る文だけを根拠に出しています。答えの文は確かめていません。"));
+  }
 
   if (data.citations && data.citations.length) {
     card.append(el("h2", "", "根拠"));
