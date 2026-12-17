@@ -131,8 +131,8 @@ def render(runs: list[tuple[Path, dict[str, Any]]]) -> str:
 def summary(runs: list[tuple[Path, dict[str, Any]]]) -> str:
     """README に載せる短い表 (生成まで測った回だけ)。"""
     lines = [
-        "| 設定 | 問いの組 | 直した事 | 正解の条を 3 位以内に拾えた | 根拠つきで答えた | 正しく答えた | 正しく答えた (厳しめ) | 空欄を空欄と答えた | 書いていない事に答えなかった | 答えのある問いに答えなかった (低いほど良い) |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| 設定 | 問いの組 | 直した事 | 正解の条を 3 位以内に拾えた | 引用がそのまま原文に在った | 付け直し後に在った (全体 / 一部の文) | 根拠つきで答えた | 正しく答えた | 正しく答えた (厳しめ) | 空欄を空欄と答えた | 書いていない事に答えなかった | 答えのある問いに答えなかった (低いほど良い) |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for _, r in latest(runs):
         g = r.get("generation")
@@ -141,7 +141,8 @@ def summary(runs: list[tuple[Path, dict[str, Any]]]) -> str:
         m = r["meta"]
         split = "**取り分け (最後に 1 回)**" if m["split"] == "holdout" else "開発用"
         lines.append(
-            f"| {m['config']['name']} | {split} | {m['config']['note']} | {_f(r['retrieval']['hit@3'])} | {_f(g['grounded'])} | "
+            f"| {m['config']['name']} | {split} | {m['config']['note']} | {_f(r['retrieval']['hit@3'])} | "
+            f"{_f(g['quote_valid_strict'])} | {_f(g['quote_valid'])} / {_f(g.get('quote_partial'))} | {_f(g['grounded'])} | "
             f"{_f(g['correct'])} | {_f(strict_metrics(r)['correct_strict'])} | {_f(g['blank_ok'])} | {_f(g['abstain_ok'])} | "
             f"{_f(g['false_refusal'])} |"
         )
