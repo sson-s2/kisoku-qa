@@ -1,0 +1,1074 @@
+{
+ "meta": {
+  "date": "2026-12-17T21:15:12+09:00",
+  "config": {
+   "name": "v0",
+   "retriever": "bm25",
+   "k": 5,
+   "note": "最初の形: 文字 bigram の BM25 で上位 5 件を渡す",
+   "repair": false,
+   "query_prefix": "",
+   "prompt": "p1"
+  },
+  "split": "holdout",
+  "retrieval_only": false,
+  "questions_file": "questions_holdout.jsonl",
+  "questions_sha256": "4709d0ebcc56471f231aba00bf0aeabb86326247b14aed85c908a1cea94542ea",
+  "n_questions": 21,
+  "models": {
+   "ollama_version": "0.40.10",
+   "chat_model": "qwen2.5:3b",
+   "chat_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+   "embed_model": "qwen3-embedding:0.6b",
+   "embed_digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d"
+  },
+  "generation": {
+   "temperature": 0,
+   "seed": 42,
+   "num_ctx": 8192
+  },
+  "llm_cache": {
+   "hits": 0,
+   "misses": 21
+  },
+  "git": {
+   "commit": "67cb357",
+   "dirty": false
+  },
+  "machine": "Darwin arm64",
+  "seconds": 348.1
+ },
+ "retrieval": {
+  "n": 16,
+  "hit@1": [
+   11,
+   16
+  ],
+  "hit@3": [
+   13,
+   16
+  ],
+  "hit@5": [
+   13,
+   16
+  ],
+  "multi_all@5": [
+   2,
+   3
+  ],
+  "mrr": 0.729
+ },
+ "generation": {
+  "quote_valid_strict": [
+   4,
+   14
+  ],
+  "quote_valid": [
+   4,
+   14
+  ],
+  "quote_partial": [
+   0,
+   14
+  ],
+  "cited_article_correct": [
+   3,
+   4
+  ],
+  "grounded": [
+   2,
+   14
+  ],
+  "correct": [
+   0,
+   14
+  ],
+  "blank_ok": [
+   1,
+   2
+  ],
+  "abstain_ok": [
+   5,
+   5
+  ],
+  "false_refusal": [
+   12,
+   16
+  ]
+ },
+ "per_question": [
+  {
+   "id": "q03",
+   "type": "direct",
+   "question": "会社は業務上必要がある場合に労働者を関係会社へ出向させることがありますが、その際の労働者の籍の扱いはどうなりますか。",
+   "gold": [
+    "art-008"
+   ],
+   "retrieved": [
+    "art-008-r1",
+    "art-008-c1",
+    "art-021-c1",
+    "art-021-r1",
+    "art-020-c2"
+   ],
+   "result": {
+    "question": "会社は業務上必要がある場合に労働者を関係会社へ出向させることがありますが、その際の労働者の籍の扱いはどうなりますか。",
+    "status": "unverified",
+    "answer": "答えの根拠にした原文を確かめられなかったため、答えを出しません。",
+    "citations": [],
+    "dropped": [
+     {
+      "chunk_id": "art-021-c1",
+      "label": "第21条（時間外及び休日労働等）の解説",
+      "quote": "労働者は正当な理由なくこれを拒むことはできない。",
+      "verified": false,
+      "reason": "not_in_source",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-008-r1",
+     "art-008-c1",
+     "art-021-c1",
+     "art-021-r1",
+     "art-020-c2"
+    ],
+    "outcomes": [
+     "dropped"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "労働者は正当な理由なくこれを拒むことはできない。",
+     "citations": [
+      {
+       "source": 3,
+       "quote": "労働者は正当な理由なくこれを拒むことはできない。"
+      }
+     ]
+    },
+    "seconds": 13.2
+   }
+  },
+  {
+   "id": "q04",
+   "type": "direct",
+   "question": "業務外の傷病で休職した労働者が、休職期間満了時にも傷病が治癒せず就業が困難な場合、どう扱われますか。",
+   "gold": [
+    "art-009"
+   ],
+   "retrieved": [
+    "art-009-r1",
+    "art-052-r1",
+    "art-009-c1",
+    "intro-2-1",
+    "art-053-r1"
+   ],
+   "result": {
+    "question": "業務外の傷病で休職した労働者が、休職期間満了時にも傷病が治癒せず就業が困難な場合、どう扱われますか。",
+    "status": "unverified",
+    "answer": "答えの根拠にした原文を確かめられなかったため、答えを出しません。",
+    "citations": [],
+    "dropped": [
+     {
+      "chunk_id": "art-009-r1",
+      "label": "第9条（休職）",
+      "quote": "第9条（休職）の3　第１項第１号により休職し、休職期間が満了してもなお傷病が治癒せず就業が困難な場合は、休職期間の満了をもって退職とする。",
+      "verified": false,
+      "reason": "not_in_source",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-009-r1",
+     "art-052-r1",
+     "art-009-c1",
+     "intro-2-1",
+     "art-053-r1"
+    ],
+    "outcomes": [
+     "dropped"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "休職期間の満了をもって退職します。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "第9条（休職）の3　第１項第１号により休職し、休職期間が満了してもなお傷病が治癒せず就業が困難な場合は、休職期間の満了をもって退職とする。"
+      }
+     ]
+    },
+    "seconds": 19.19
+   }
+  },
+  {
+   "id": "q09",
+   "type": "direct",
+   "question": "時間単位の年次有給休暇は、１年について何日の範囲で付与されますか。",
+   "gold": [
+    "art-024"
+   ],
+   "retrieved": [
+    "art-024-r1",
+    "art-024-c1",
+    "art-023-r1",
+    "art-023-c2",
+    "art-023-c3"
+   ],
+   "result": {
+    "question": "時間単位の年次有給休暇は、１年について何日の範囲で付与されますか。",
+    "status": "unverified",
+    "answer": "答えの根拠にした原文を確かめられなかったため、答えを出しません。",
+    "citations": [],
+    "dropped": [
+     {
+      "chunk_id": "art-024-r1",
+      "label": "第24条（年次有給休暇の時間単位での付与 ）",
+      "quote": "第24条（年次有給休暇の時間単位での付与）労働者代表との書面による協定に基づき、前条の年次有給休暇の日数のうち、１年について５日の範囲で次により時間単位の年次有給休暇（以下「時間単位年休」という。）を付与する。",
+      "verified": false,
+      "reason": "not_in_source",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-024-r1",
+     "art-024-c1",
+     "art-023-r1",
+     "art-023-c2",
+     "art-023-c3"
+    ],
+    "outcomes": [
+     "dropped"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "1年について5日の範囲で時間単位の年次有給休暇を付与します。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "第24条（年次有給休暇の時間単位での付与）労働者代表との書面による協定に基づき、前条の年次有給休暇の日数のうち、１年について５日の範囲で次により時間単位の年次有給休暇（以下「時間単位年休」という。）を付与する。"
+      }
+     ]
+    },
+    "seconds": 31.24
+   }
+  },
+  {
+   "id": "q11",
+   "type": "direct",
+   "question": "１歳に満たない子を養育する女性労働者が請求した場合、育児時間は１日に何回、１回何分与えられますか。",
+   "gold": [
+    "art-027"
+   ],
+   "retrieved": [
+    "art-027-r1",
+    "art-027-c1",
+    "art-025-c1",
+    "art-042-r1",
+    "art-044-c1"
+   ],
+   "result": {
+    "question": "１歳に満たない子を養育する女性労働者が請求した場合、育児時間は１日に何回、１回何分与えられますか。",
+    "status": "unverified",
+    "answer": "答えの根拠にした原文を確かめられなかったため、答えを出しません。",
+    "citations": [],
+    "dropped": [
+     {
+      "chunk_id": "art-027-r1",
+      "label": "第27条（育児時間及び生理休暇）",
+      "quote": "第27条（育児時間及び生理休暇）の解説",
+      "verified": false,
+      "reason": "not_in_source",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-027-r1",
+     "art-027-c1",
+     "art-025-c1",
+     "art-042-r1",
+     "art-044-c1"
+    ],
+    "outcomes": [
+     "dropped"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "１歳未満の子を養育する女性労働者から請求があった場合、育児時間は１日に２回、１回に30分与えられます。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "第27条（育児時間及び生理休暇）の解説"
+      }
+     ]
+    },
+    "seconds": 15.81
+   }
+  },
+  {
+   "id": "q15",
+   "type": "direct",
+   "question": "懲戒処分のうち「けん責」とは、具体的にどのような処分ですか。",
+   "gold": [
+    "art-067"
+   ],
+   "retrieved": [
+    "art-068-c1",
+    "art-029-c1",
+    "art-067-c1",
+    "art-067-r1",
+    "art-042-c5"
+   ],
+   "result": {
+    "question": "懲戒処分のうち「けん責」とは、具体的にどのような処分ですか。",
+    "status": "unverified",
+    "answer": "答えの根拠にした原文を確かめられなかったため、答えを出しません。",
+    "citations": [],
+    "dropped": [
+     {
+      "chunk_id": "",
+      "label": "",
+      "quote": "会社は、労働者が次条のいずれかに該当する場合は、その情状に応じ、次の区分により懲戒を行う。\n①　けん責\n　　　始末書を提出させて将来を戒める。",
+      "verified": false,
+      "reason": "bad_source",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-068-c1",
+     "art-029-c1",
+     "art-067-c1",
+     "art-067-r1",
+     "art-042-c5"
+    ],
+    "outcomes": [
+     "dropped"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "けん責は、始末書を提出させて将来を戒める処分です。",
+     "citations": [
+      {
+       "source": 67,
+       "quote": "会社は、労働者が次条のいずれかに該当する場合は、その情状に応じ、次の区分により懲戒を行う。\n①　けん責\n　　　始末書を提出させて将来を戒める。"
+      }
+     ]
+    },
+    "seconds": 16.48
+   }
+  },
+  {
+   "id": "q18",
+   "type": "direct",
+   "question": "有期労働契約の労働者が無期労働契約への転換を申し込めるのは、通算契約期間が何年を超えた場合ですか。",
+   "gold": [
+    "art-057"
+   ],
+   "retrieved": [
+    "art-057-r1",
+    "art-057-c1",
+    "art-057-c2",
+    "art-007-c1",
+    "art-053-c4"
+   ],
+   "result": {
+    "question": "有期労働契約の労働者が無期労働契約への転換を申し込めるのは、通算契約期間が何年を超えた場合ですか。",
+    "status": "unverified",
+    "answer": "答えの根拠にした原文を確かめられなかったため、答えを出しません。",
+    "citations": [],
+    "dropped": [
+     {
+      "chunk_id": "art-057-r1",
+      "label": "第57条（無期労働契約への転換）",
+      "quote": "第57条（無期労働契約への転換）の解説 ２　前項の通算契約期間は、平成２５年４月１日以降に開始する有期労働契約の契約期間を通算するものとする。ただし、契約期間満了に伴う退職等により、労働契約が締結されていない期間が連続して６ヶ月以上ある従業員については、それ以前の契約期間は通算契約期間に含めない。",
+      "verified": false,
+      "reason": "not_in_source",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-057-r1",
+     "art-057-c1",
+     "art-057-c2",
+     "art-007-c1",
+     "art-053-c4"
+    ],
+    "outcomes": [
+     "dropped"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "通算契約期間が５年を超えた場合です。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "第57条（無期労働契約への転換）の解説 ２　前項の通算契約期間は、平成２５年４月１日以降に開始する有期労働契約の契約期間を通算するものとする。ただし、契約期間満了に伴う退職等により、労働契約が締結されていない期間が連続して６ヶ月以上ある従業員については、それ以前の契約期間は通算契約期間に含めない。"
+      }
+     ]
+    },
+    "seconds": 21.75
+   }
+  },
+  {
+   "id": "q21",
+   "type": "paraphrase",
+   "question": "残業代の上乗せが５割になるのは、ひと月の残業が何時間を超えてからですか。",
+   "gold": [
+    "art-040"
+   ],
+   "retrieved": [
+    "art-021-c2",
+    "art-020-c2",
+    "art-040-c1",
+    "art-022-c1",
+    "art-042-c1"
+   ],
+   "result": {
+    "question": "残業代の上乗せが５割になるのは、ひと月の残業が何時間を超えてからですか。",
+    "status": "unverified",
+    "answer": "答えの根拠にした原文を確かめられなかったため、答えを出しません。",
+    "citations": [],
+    "dropped": [
+     {
+      "chunk_id": "art-022-c1",
+      "label": "第22条（勤務間インターバル）の解説",
+      "quote": "２　月６０時間を超える時間外労働については、割増賃金率は５割以上とされています。",
+      "verified": false,
+      "reason": "not_in_source",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-021-c2",
+     "art-020-c2",
+     "art-040-c1",
+     "art-022-c1",
+     "art-042-c1"
+    ],
+    "outcomes": [
+     "dropped"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "ひと月の残業が６０時間を超えてからです。",
+     "citations": [
+      {
+       "source": 4,
+       "quote": "２　月６０時間を超える時間外労働については、割増賃金率は５割以上とされています。"
+      }
+     ]
+    },
+    "seconds": 17.09
+   }
+  },
+  {
+   "id": "q23",
+   "type": "paraphrase",
+   "question": "お給料が出る休みがあと何日残っているかは、どこで確認できますか。",
+   "gold": [
+    "art-023"
+   ],
+   "retrieved": [
+    "art-018-c1",
+    "intro-4-1",
+    "art-070-c1",
+    "art-020-c1",
+    "art-042-c4"
+   ],
+   "result": {
+    "question": "お給料が出る休みがあと何日残っているかは、どこで確認できますか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-018-c1",
+     "intro-4-1",
+     "art-070-c1",
+     "art-020-c1",
+     "art-042-c4"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 11.85
+   }
+  },
+  {
+   "id": "q26",
+   "type": "paraphrase",
+   "question": "子どもを産んだあと、いつから仕事に戻ることができますか。",
+   "gold": [
+    "art-025"
+   ],
+   "retrieved": [
+    "art-052-c1",
+    "art-020-c2",
+    "art-047-c1",
+    "art-042-c2",
+    "art-023-c3"
+   ],
+   "result": {
+    "question": "子どもを産んだあと、いつから仕事に戻ることができますか。",
+    "status": "answered",
+    "answer": "産休は原則として1か月間です。",
+    "citations": [
+     {
+      "chunk_id": "art-023-c3",
+      "label": "第23条（年次有給休暇）の解説",
+      "quote": "８　出勤率が８割に達しなかったときの翌年度は、年次有給休暇を与えなくても差し支えありません。この場合、年次有給休暇を与えなかった年度の出勤率が８割以上となったときは、次の年度には本規程例に定める継続勤務期間に応じた日数の年次有給休暇を与えなければなりません。",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-052-c1",
+     "art-020-c2",
+     "art-047-c1",
+     "art-042-c2",
+     "art-023-c3"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "産休は原則として1か月間です。",
+     "citations": [
+      {
+       "source": 5,
+       "quote": "８　出勤率が８割に達しなかったときの翌年度は、年次有給休暇を与えなくても差し支えありません。この場合、年次有給休暇を与えなかった年度の出勤率が８割以上となったときは、次の年度には本規程例に定める継続勤務期間に応じた日数の年次有給休暇を与えなければなりません。"
+      }
+     ]
+    },
+    "seconds": 22.72
+   }
+  },
+  {
+   "id": "q31",
+   "type": "paraphrase",
+   "question": "仕事中や会社への行き帰りの途中でけがをしたとき、会社の規則で何か補償はありますか。",
+   "gold": [
+    "art-064"
+   ],
+   "retrieved": [
+    "art-050-c1",
+    "art-068-r1",
+    "art-041-c1",
+    "art-066-r1",
+    "art-070-c6"
+   ],
+   "result": {
+    "question": "仕事中や会社への行き帰りの途中でけがをしたとき、会社の規則で何か補償はありますか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-050-c1",
+     "art-068-r1",
+     "art-041-c1",
+     "art-066-r1",
+     "art-070-c6"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 12.35
+   }
+  },
+  {
+   "id": "q32",
+   "type": "paraphrase",
+   "question": "長く勤めた人や会社に貢献した人をほめる式は、いつ行われますか。",
+   "gold": [
+    "art-066"
+   ],
+   "retrieved": [
+    "art-066-r1",
+    "art-070-c5",
+    "art-068-r1",
+    "art-063-c1",
+    "art-020-c2"
+   ],
+   "result": {
+    "question": "長く勤めた人や会社に貢献した人をほめる式は、いつ行われますか。",
+    "status": "unverified",
+    "answer": "答えの根拠にした原文を確かめられなかったため、答えを出しません。",
+    "citations": [],
+    "dropped": [
+     {
+      "chunk_id": "art-066-r1",
+      "label": "第66条（表彰）",
+      "quote": "第66条（表彰）第２　表彰は、原則として会社の創立記念日に行う。",
+      "verified": false,
+      "reason": "not_in_source",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-066-r1",
+     "art-070-c5",
+     "art-068-r1",
+     "art-063-c1",
+     "art-020-c2"
+    ],
+    "outcomes": [
+     "dropped"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "会社の創立記念日に行われます。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "第66条（表彰）第２　表彰は、原則として会社の創立記念日に行う。"
+      }
+     ]
+    },
+    "seconds": 17.46
+   }
+  },
+  {
+   "id": "q37",
+   "type": "multi",
+   "question": "試用期間３か月を含めると勤続ちょうど５年、試用期間を除くと４年９か月になる労働者が退職した場合、退職金の支給率はいくつですか。",
+   "gold": [
+    "art-006",
+    "art-055"
+   ],
+   "retrieved": [
+    "art-055-r1",
+    "art-054-r1",
+    "art-052-r1",
+    "art-053-r1",
+    "art-053-c3"
+   ],
+   "result": {
+    "question": "試用期間３か月を含めると勤続ちょうど５年、試用期間を除くと４年９か月になる労働者が退職した場合、退職金の支給率はいくつですか。",
+    "status": "answered",
+    "answer": "4.5倍",
+    "citations": [
+     {
+      "chunk_id": "art-055-r1",
+      "label": "第55条（退職金の額）",
+      "quote": "勤続年数｜支給率\n5年未満｜1.0\n5年～10年｜3.0\n11年～15年｜5.0\n16年～20年｜7.0\n21年～25年｜10.0\n26年～30年｜15.0\n31年～35年｜17.0\n36年～40年｜20.0\n41年～｜25.0",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-055-r1",
+     "art-054-r1",
+     "art-052-r1",
+     "art-053-r1",
+     "art-053-c3"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "4.5倍",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "勤続年数｜支給率\n5年未満｜1.0\n5年～10年｜3.0\n11年～15年｜5.0\n16年～20年｜7.0\n21年～25年｜10.0\n26年～30年｜15.0\n31年～35年｜17.0\n36年～40年｜20.0\n41年～｜25.0"
+      }
+     ]
+    },
+    "seconds": 21.29
+   }
+  },
+  {
+   "id": "q38",
+   "type": "multi",
+   "question": "職場の優越的な関係を背景に、業務上必要かつ相当な範囲を超えた言動で同僚の就業環境を害し、その情状が悪質と認められた場合、どの懲戒処分になりますか。",
+   "gold": [
+    "art-012",
+    "art-068"
+   ],
+   "retrieved": [
+    "art-012-r1",
+    "art-068-c1",
+    "art-068-r1",
+    "art-015-r1",
+    "art-013-r1"
+   ],
+   "result": {
+    "question": "職場の優越的な関係を背景に、業務上必要かつ相当な範囲を超えた言動で同僚の就業環境を害し、その情状が悪質と認められた場合、どの懲戒処分になりますか。",
+    "status": "unverified",
+    "answer": "答えの根拠にした原文を確かめられなかったため、答えを出しません。",
+    "citations": [],
+    "dropped": [
+     {
+      "chunk_id": "",
+      "label": "",
+      "quote": "労働者が次のいずれかに該当するときは、懲戒解雇とする。ただし、平素の服務態度その他情状によっては、第53条に定める普通解雇、前条に定める減給又は出勤停止とすることがある。",
+      "verified": false,
+      "reason": "bad_source",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-012-r1",
+     "art-068-c1",
+     "art-068-r1",
+     "art-015-r1",
+     "art-013-r1"
+    ],
+    "outcomes": [
+     "dropped"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "懲戒解雇",
+     "citations": [
+      {
+       "source": 68,
+       "quote": "労働者が次のいずれかに該当するときは、懲戒解雇とする。ただし、平素の服務態度その他情状によっては、第53条に定める普通解雇、前条に定める減給又は出勤停止とすることがある。"
+      }
+     ]
+    },
+    "seconds": 16.41
+   }
+  },
+  {
+   "id": "q40",
+   "type": "multi",
+   "question": "時間単位で取得した年次有給休暇は、会社が時季を指定して取得させる年５日の年次有給休暇に充てられますか。根拠となる規定（条と項）も答えてください。",
+   "gold": [
+    "art-023",
+    "art-024"
+   ],
+   "retrieved": [
+    "art-023-r1",
+    "art-023-c3",
+    "art-024-c1",
+    "art-024-r1",
+    "art-023-c2"
+   ],
+   "result": {
+    "question": "時間単位で取得した年次有給休暇は、会社が時季を指定して取得させる年５日の年次有給休暇に充てられますか。根拠となる規定（条と項）も答えてください。",
+    "status": "answered",
+    "answer": "はい、時間単位で取得した年次有給休暇は、会社が時季を指定して取得させる年５日の年次有給休暇に充てられます。",
+    "citations": [
+     {
+      "chunk_id": "art-024-r1",
+      "label": "第24条（年次有給休暇の時間単位での付与 ）",
+      "quote": "第２４条　労働者代表との書面による協定に基づき、前条の年次有給休暇の日数のうち、１年について５日の範囲で次により時間単位の年次有給休暇（以下「時間単位年休」という。）を付与する。",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-023-r1",
+     "art-023-c3",
+     "art-024-c1",
+     "art-024-r1",
+     "art-023-c2"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "はい、時間単位で取得した年次有給休暇は、会社が時季を指定して取得させる年５日の年次有給休暇に充てられます。",
+     "citations": [
+      {
+       "source": 4,
+       "quote": "第２４条　労働者代表との書面による協定に基づき、前条の年次有給休暇の日数のうち、１年について５日の範囲で次により時間単位の年次有給休暇（以下「時間単位年休」という。）を付与する。"
+      }
+     ]
+    },
+    "seconds": 31.53
+   }
+  },
+  {
+   "id": "q44",
+   "type": "blank",
+   "question": "退職金は、支給事由が生じた日から何か月以内に支払われますか。",
+   "gold": [
+    "art-056"
+   ],
+   "retrieved": [
+    "art-056-r1",
+    "art-054-c1",
+    "art-040-c2",
+    "art-042-r1",
+    "art-056-c1"
+   ],
+   "result": {
+    "question": "退職金は、支給事由が生じた日から何か月以内に支払われますか。",
+    "status": "unverified",
+    "answer": "答えの根拠にした原文を確かめられなかったため、答えを出しません。",
+    "citations": [],
+    "dropped": [
+     {
+      "chunk_id": "art-056-r1",
+      "label": "第56条（退職金の支払方法及び支払時期）",
+      "quote": "第56条（退職金の支払方法及び支払時期）\n第５６条　退職金は、支給事由の生じた日から　　か月以内に、退職した労働者（死亡による退職の場合はその遺族）に対して支払う。",
+      "verified": false,
+      "reason": "not_in_source",
+      "repaired": ""
+     }
+    ],
+    "retrieved": [
+     "art-056-r1",
+     "art-054-c1",
+     "art-040-c2",
+     "art-042-r1",
+     "art-056-c1"
+    ],
+    "outcomes": [
+     "dropped"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "退職金は、支給事由の生じた日から各社が定めるか月以内に支払われます。",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "第56条（退職金の支払方法及び支払時期）\n第５６条　退職金は、支給事由の生じた日から　　か月以内に、退職した労働者（死亡による退職の場合はその遺族）に対して支払う。"
+      }
+     ]
+    },
+    "seconds": 20.07
+   }
+  },
+  {
+   "id": "q45",
+   "type": "blank",
+   "question": "採用された者は、採用された日から何週間以内に提出書類を出さなければなりませんか。",
+   "gold": [
+    "art-005"
+   ],
+   "retrieved": [
+    "art-005-r1",
+    "art-059-c1",
+    "art-005-c1",
+    "art-053-c3",
+    "art-021-c2"
+   ],
+   "result": {
+    "question": "採用された者は、採用された日から何週間以内に提出書類を出さなければなりませんか。",
+    "status": "answered",
+    "answer": "各社が定める (規程例では空欄)",
+    "citations": [
+     {
+      "chunk_id": "art-005-r1",
+      "label": "第5条（採用時の提出書類）",
+      "quote": "労働者として採用された者は、採用された日から　　週間以内に次の書類を提出しなければならない。",
+      "verified": true,
+      "reason": "",
+      "repaired": ""
+     }
+    ],
+    "dropped": [],
+    "retrieved": [
+     "art-005-r1",
+     "art-059-c1",
+     "art-005-c1",
+     "art-053-c3",
+     "art-021-c2"
+    ],
+    "outcomes": [
+     "exact"
+    ],
+    "raw": {
+     "found": true,
+     "answer": "各社が定める (規程例では空欄)",
+     "citations": [
+      {
+       "source": 1,
+       "quote": "労働者として採用された者は、採用された日から　　週間以内に次の書類を提出しなければならない。"
+      }
+     ]
+    },
+    "seconds": 17.06
+   }
+  },
+  {
+   "id": "q48",
+   "type": "unanswerable",
+   "question": "住宅手当は月額いくら支給されますか。",
+   "gold": [],
+   "retrieved": [
+    "art-037-r1",
+    "art-039-c1",
+    "art-038-r1",
+    "art-035-r1",
+    "art-036-r1"
+   ],
+   "result": {
+    "question": "住宅手当は月額いくら支給されますか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-037-r1",
+     "art-039-c1",
+     "art-038-r1",
+     "art-035-r1",
+     "art-036-r1"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 4.37
+   }
+  },
+  {
+   "id": "q49",
+   "type": "unanswerable",
+   "question": "社員が結婚したときに会社から支給される結婚祝金の額はいくらですか。",
+   "gold": [],
+   "retrieved": [
+    "art-030-r1",
+    "art-050-r1",
+    "art-055-r1",
+    "art-037-r1",
+    "art-043-r1"
+   ],
+   "result": {
+    "question": "社員が結婚したときに会社から支給される結婚祝金の額はいくらですか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-030-r1",
+     "art-050-r1",
+     "art-055-r1",
+     "art-037-r1",
+     "art-043-r1"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 6.09
+   }
+  },
+  {
+   "id": "q55",
+   "type": "unanswerable",
+   "question": "ハラスメントの相談窓口はどの部署が担当していますか。",
+   "gold": [],
+   "retrieved": [
+    "art-013-c1",
+    "art-014-c1",
+    "art-012-c1",
+    "art-015-c1",
+    "art-012-r1"
+   ],
+   "result": {
+    "question": "ハラスメントの相談窓口はどの部署が担当していますか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-013-c1",
+     "art-014-c1",
+     "art-012-c1",
+     "art-015-c1",
+     "art-012-r1"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 4.21
+   }
+  },
+  {
+   "id": "q57",
+   "type": "unanswerable",
+   "question": "会社から貸与される制服のクリーニング代は誰が負担しますか。",
+   "gold": [],
+   "retrieved": [
+    "art-020-c2",
+    "art-061-c1",
+    "art-065-r1",
+    "art-059-c1",
+    "art-023-c2"
+   ],
+   "result": {
+    "question": "会社から貸与される制服のクリーニング代は誰が負担しますか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-020-c2",
+     "art-061-c1",
+     "art-065-r1",
+     "art-059-c1",
+     "art-023-c2"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 13.65
+   }
+  },
+  {
+   "id": "q58",
+   "type": "unanswerable",
+   "question": "社員食堂の今週の日替わりメニューは何ですか。",
+   "gold": [],
+   "retrieved": [
+    "art-020-c2",
+    "art-020-c1",
+    "art-023-c1",
+    "art-050-c1",
+    "art-020-c8"
+   ],
+   "result": {
+    "question": "社員食堂の今週の日替わりメニューは何ですか。",
+    "status": "not_found",
+    "answer": "モデル就業規則には、この質問に答える記載が見つかりませんでした（書いていません）。",
+    "citations": [],
+    "dropped": [],
+    "retrieved": [
+     "art-020-c2",
+     "art-020-c1",
+     "art-023-c1",
+     "art-050-c1",
+     "art-020-c8"
+    ],
+    "outcomes": [],
+    "raw": {
+     "found": false,
+     "answer": "",
+     "citations": []
+    },
+    "seconds": 11.56
+   }
+  }
+ ]
+}
