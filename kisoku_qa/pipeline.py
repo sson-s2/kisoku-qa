@@ -16,10 +16,26 @@ class Settings:
     retriever: str  # bm25 | dense | hybrid
     k: int  # LLM に渡す抜粋の数
     note: str
+    repair: bool = False  # 引用の見出しの写し込みを外し、番号違いを付け直す (文は一字一句のまま)
+    query_prefix: str = ""  # 埋め込みで問いの前に付ける指示 (qwen3-embedding の推奨の形)
 
+    def query_rewrite(self, question: str) -> str:
+        """検索に使う文字。今は問いをそのまま使う。"""
+        return question
+
+
+QWEN3_EMBED_INSTRUCT = "Instruct: Given a question about work rules, retrieve passages that answer the question\nQuery: "
 
 CONFIGS: dict[str, Settings] = {
     "v0": Settings("v0", "bm25", 5, "最初の形: 文字 bigram の BM25 で上位 5 件を渡す"),
+    "v1": Settings("v1", "dense", 5, "直し 1: 検索を埋め込み (問いに指示文) に替える", query_prefix=QWEN3_EMBED_INSTRUCT),
+    "v2": Settings("v2", "dense", 5, "直し 2: v1 + 引用の付け直し (見出しの写し込みを外す・抜粋の番号を直す)",
+                   repair=True, query_prefix=QWEN3_EMBED_INSTRUCT),
+    # 検索だけの実験 (生成はしない)
+    "r-dense": Settings("r-dense", "dense", 5, "検索の実験: 埋め込みだけ (指示なし)"),
+    "r-dense-inst": Settings("r-dense-inst", "dense", 5, "検索の実験: 埋め込みだけ (問いに指示文を付ける)", query_prefix=QWEN3_EMBED_INSTRUCT),
+    "r-hybrid": Settings("r-hybrid", "hybrid", 5, "検索の実験: BM25 と埋め込み (指示なし) を RRF で混ぜる"),
+    "r-hybrid-inst": Settings("r-hybrid-inst", "hybrid", 5, "検索の実験: BM25 と埋め込み (指示つき) を RRF で混ぜる", query_prefix=QWEN3_EMBED_INSTRUCT),
 }
 DEFAULT_CONFIG = "v0"
 
@@ -35,7 +51,7 @@ def make_retriever(settings: Settings, embedder: OllamaProvider | None = None) -
         return bm25
     if embedder is None:
         raise ValueError("埋め込みを使う設定には embedder が要ります")
-    dense = DenseRetriever(chunks(), embedder)
+    dense = DenseRetriever(chunks(), embedder, query_prefix=settings.query_prefix)
     return dense if settings.retriever == "dense" else HybridRetriever(bm25, dense)
 
 

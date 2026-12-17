@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+from pathlib import Path
 from typing import Any, Protocol
 
 import httpx
@@ -73,6 +75,31 @@ class AnthropicProvider:
         resp.raise_for_status()
         text = "".join(b.get("text", "") for b in resp.json()["content"] if b.get("type") == "text")
         return _parse_json(text)
+
+
+class CachedLLM:
+    """同じ (モデル・指示・入力・schema) の返事をファイルに取っておく。
+
+    temperature 0・seed 固定なので、同じ入力なら返事も同じ。評価で、生成の後ろ (引用の確かめ) だけを
+    変えた設定を測る時に、LLM を呼び直さずに済む。何件をキャッシュから返したかは hits で数える。
+    """
+
+    def __init__(self, inner: LLM, cache_dir: Path) -> None:
+        self.inner, self.cache_dir = inner, cache_dir
+        self.chat_model = inner.chat_model
+        self.hits = self.misses = 0
+
+    def chat_json(self, system: str, user: str, schema: dict[str, Any]) -> dict[str, Any]:
+        key = hashlib.sha256(json.dumps([self.chat_model, system, user, schema], ensure_ascii=False).encode()).hexdigest()
+        path = self.cache_dir / f"{key}.json"
+        if path.exists():
+            self.hits += 1
+            return json.loads(path.read_text())
+        self.misses += 1
+        out = self.inner.chat_json(system, user, schema)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(out, ensure_ascii=False))
+        return out
 
 
 class FakeProvider:

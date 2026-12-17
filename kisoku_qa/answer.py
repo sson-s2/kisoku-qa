@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from .llm import LLM
-from .normalize import normalize
+from .normalize import find_span, normalize
 from .retrieve import Hit, Retriever
 
 MIN_QUOTE_CHARS = 6  # 正規化した後でこれより短い引用は根拠として認めない (「解雇」だけ、などを防ぐ)
@@ -46,6 +46,7 @@ class Citation:
     quote: str
     verified: bool
     reason: str = ""  # 落とした理由
+    repaired: str = ""  # 付け直した中身 (label_stripped: 見出しの写し込みを外した / source_fixed: 抜粋の番号を直した)
 
 
 @dataclass
@@ -77,13 +78,39 @@ def verify_quote(quote: str, source_text: str) -> tuple[bool, str]:
     return True, ""
 
 
-def answer(question: str, retriever: Retriever, llm: LLM, k: int = 5) -> Answer:
-    hits = retriever.search(question, k)
+def answer(question: str, retriever: Retriever, llm: LLM, k: int = 5, query: str | None = None,
+           repair: bool = False) -> Answer:
+    """query を渡すと、検索だけはそれで引く。repair は引用の付け直し (下の _repair) を使うか。"""
+    hits = retriever.search(query or question, k)
     raw = llm.chat_json(SYSTEM_PROMPT, build_prompt(question, hits), SCHEMA)
-    return assemble(question, hits, raw)
+    return assemble(question, hits, raw, repair)
 
 
-def assemble(question: str, hits: list[Hit], raw: dict[str, Any]) -> Answer:
+def _repair(quote: str, src: int | None, hits: list[Hit]) -> tuple[Hit | None, str, str]:
+    """引用の付け直し。文そのものは一字一句のまま確かめる (言い換えは救わない)。
+
+    1. 小さいモデルは抜粋の見出し (「第23条（年次有給休暇）の解説」) まで写すことがあるので、頭の見出しを外す
+    2. 指した番号の抜粋に無くても、ほかの抜粋に一字一句在れば、そちらを引用元にする
+    """
+    how = []
+    nq = normalize(quote)
+    for h in hits:
+        nl = normalize(h.chunk.label)
+        if nq.startswith(nl) and len(nq) > len(nl):
+            nq = nq[len(nl):]
+            how.append("label_stripped")
+            break
+    cited = hits[src - 1] if isinstance(src, int) and 1 <= src <= len(hits) else None
+    order = ([cited] if cited else []) + [h for h in hits if h is not cited]
+    for h in order:
+        if len(nq) >= MIN_QUOTE_CHARS and nq in normalize(h.chunk.text):
+            if h is not cited:
+                how.append("source_fixed")
+            return h, nq, "+".join(how)
+    return None, quote, ""
+
+
+def assemble(question: str, hits: list[Hit], raw: dict[str, Any], repair: bool = False) -> Answer:
     """LLM の返事を確かめて、利用者に出す形にする。"""
     retrieved = [h.chunk.id for h in hits]
     if not raw.get("found"):
@@ -95,17 +122,30 @@ def assemble(question: str, hits: list[Hit], raw: dict[str, Any]) -> Answer:
     for c in raw.get("citations") or []:
         quote = str(c.get("quote", ""))
         src = c.get("source")
-        if not isinstance(src, int) or not 1 <= src <= len(hits):
-            dropped.append(Citation("", "", quote, False, "bad_source"))
+        valid_src = isinstance(src, int) and 1 <= src <= len(hits)
+        if valid_src:
+            chunk = hits[src - 1].chunk
+            ok, reason = verify_quote(quote, chunk.text)
+        else:
+            chunk, ok, reason = None, False, "bad_source"
+        how = ""
+        if not ok and repair:
+            hit, fixed, how = _repair(quote, src if isinstance(src, int) else None, hits)
+            if hit is not None:
+                chunk, ok, reason = hit.chunk, True, ""
+                quote = fixed
+        if chunk is None:
+            dropped.append(Citation("", "", quote, False, reason))
             continue
-        chunk = hits[src - 1].chunk
-        ok, reason = verify_quote(quote, chunk.text)
-        cite = Citation(chunk.id, chunk.label, quote, ok, reason)
+        if ok:
+            span = find_span(quote, chunk.text)
+            if span:
+                quote = chunk.text[span[0] : span[1]]  # 画面と記録には原文の文字のまま出す
         key = (chunk.id, normalize(quote))
         if ok and key in seen:
             continue
         seen.add(key)
-        (kept if ok else dropped).append(cite)
+        (kept if ok else dropped).append(Citation(chunk.id, chunk.label, quote, ok, reason, how))
 
     if not kept:
         return Answer(question, "unverified", UNVERIFIED_MESSAGE, dropped=dropped, retrieved=retrieved, raw=raw)

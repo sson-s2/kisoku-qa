@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>モデル就業規則 QA (記録した答えの見本)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>モデル就業規則 QA</h1>
+  <p class="sub">厚生労働省「モデル就業規則」(令和7年12月版) だけを根拠に、条番号と原文の引用を付けて答えます。</p>
+</header>
+<main>
+  <div id="banner" class="banner" hidden></div>
+  <form id="ask" class="ask">
+    <label for="q" class="visually-hidden">質問</label>
+    <textarea id="q" rows="2" maxlength="300" placeholder="例: 試用期間中に解雇されることはありますか"></textarea>
+    <button type="submit" id="go">聞く</button>
+  </form>
+  <div id="examples" class="examples" aria-label="質問の例"></div>
+  <section id="result" aria-live="polite"></section>
+</main>
+<footer class="foot">
+  出典: 厚生労働省「モデル就業規則」(<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/zigyonushi/model/index.html">配布頁</a>) を加工して作成。答えは参考で、法的な助言ではありません。
+</footer>
+<script>window.KISOKU_MODE = "demo";</script>
+<script src="demo-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
