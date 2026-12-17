@@ -9,6 +9,8 @@ from typing import Any
 from .evaluate import EVAL_DIR, RUNS_DIR
 
 OUT = EVAL_DIR / "RESULTS.md"
+README = EVAL_DIR.parent / "README.md"
+START, END = "<!-- results:start -->", "<!-- results:end -->"
 
 
 def _f(pair: list[int] | None) -> str:
@@ -87,6 +89,33 @@ def render(runs: list[tuple[Path, dict[str, Any]]]) -> str:
     return "\n".join(lines)
 
 
+def summary(runs: list[tuple[Path, dict[str, Any]]]) -> str:
+    """README に載せる短い表 (生成まで測った回だけ)。"""
+    lines = [
+        "| 設定 | 問いの組 | 直した事 | 正解の条を 3 位以内に拾えた | 根拠つきで答えた | 正しく答えた | 引用がそのまま原文に在った | 書いていない事に答えなかった | 答えのある問いに答えなかった (低いほど良い) |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for _, r in latest(runs):
+        g = r.get("generation")
+        if not g:
+            continue
+        m = r["meta"]
+        split = "**取り分け (最後に 1 回)**" if m["split"] == "holdout" else "開発用"
+        lines.append(
+            f"| {m['config']['name']} | {split} | {m['config']['note']} | {_f(r['retrieval']['hit@3'])} | {_f(g['grounded'])} | "
+            f"{_f(g['correct'])} | {_f(g['quote_valid_strict'])} | {_f(g['abstain_ok'])} | {_f(g['false_refusal'])} |"
+        )
+    return "\n".join(lines)
+
+
 def main() -> None:
-    OUT.write_text(render(load_runs()), encoding="utf-8")
+    runs = load_runs()
+    OUT.write_text(render(runs), encoding="utf-8")
     print(f"-> {OUT}")
+    if README.exists():
+        text = README.read_text(encoding="utf-8")
+        if START in text and END in text:
+            head, rest = text.split(START, 1)
+            _, tail = rest.split(END, 1)
+            README.write_text(f"{head}{START}\n{summary(runs)}\n{END}{tail}", encoding="utf-8")
+            print(f"-> {README} (表を差し替え)")

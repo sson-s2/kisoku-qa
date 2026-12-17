@@ -63,7 +63,16 @@ def build_prompt_v2(question: str, hits: list[Hit]) -> str:
     return "抜粋:\n\n" + "\n\n".join(parts) + f"\n\n質問: {question}"
 
 
-PROMPTS = {"p1": (SYSTEM_PROMPT, "build_prompt"), "p2": (SYSTEM_PROMPT_V2, "build_prompt_v2")}
+# 直し 5: v4 で良くなった「答えの文」の 1 行だけを、v3 の指示文に足す (ほかは v3 と同じ)
+SYSTEM_PROMPT_V3 = SYSTEM_PROMPT.replace(
+    "- 答える時は found を true にし、answer に日本語で短く答え、citations に根拠を入れる",
+    "- 答える時は found を true にし、answer に質問への答えを 1〜2 文で書き (抜粋にある数字や語をそのまま使う)、"
+    "citations に根拠を入れる",
+)
+assert SYSTEM_PROMPT_V3 != SYSTEM_PROMPT
+
+PROMPTS = {"p1": (SYSTEM_PROMPT, "build_prompt"), "p2": (SYSTEM_PROMPT_V2, "build_prompt_v2"),
+           "p3": (SYSTEM_PROMPT_V3, "build_prompt")}
 
 
 @dataclass

@@ -36,6 +36,8 @@ CONFIGS: dict[str, Settings] = {
                    repair="sentence", query_prefix=QWEN3_EMBED_INSTRUCT),
     "v4": Settings("v4", "dense", 5, "直し 4: v3 + 指示文の直し (出典の行を分ける・空欄は空白のまま写す・無い数字を作らない)",
                    repair="sentence", query_prefix=QWEN3_EMBED_INSTRUCT, prompt="p2"),
+    "v5": Settings("v5", "dense", 5, "直し 5: v3 + 指示文に「答えは抜粋の数字や語をそのまま使って 1〜2 文」の 1 行だけ足す",
+                   repair="sentence", query_prefix=QWEN3_EMBED_INSTRUCT, prompt="p3"),
     # 検索だけの実験 (生成はしない)
     "r-dense": Settings("r-dense", "dense", 5, "検索の実験: 埋め込みだけ (指示なし)"),
     "r-dense-inst": Settings("r-dense-inst", "dense", 5, "検索の実験: 埋め込みだけ (問いに指示文を付ける)", query_prefix=QWEN3_EMBED_INSTRUCT),
