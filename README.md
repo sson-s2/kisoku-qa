@@ -143,7 +143,7 @@ kisoku_qa/
   report.py     eval/RESULTS.md と README の表を記録から作る
   server.py     画面の API (FastAPI)
 web/            画面 (index.html = 本物、demo.html = 採点の記録から選んだ答えの見本)
-eval/           問い (開発用・取り分け)、測った記録 runs/、RESULTS.md
+eval/           問い (開発用・取り分け)、測った記録 runs/、RESULTS.md、COMMITS.md (記録の commit 番号の対応)
 tests/          テスト (ollama なしで通る)
 docs/           画面の絵
 ```
